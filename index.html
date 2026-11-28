@@ -758,6 +758,7 @@ function kldTrack(name) {
   // ================= Rig =================
   const TRUSS = {
     foh: { name: 'FOH truss', y: 9.2, z: 12.5, min: -7.8, max: 7.8, base: 100 },
+    ...(CHURCH ? { aud: { name: 'Audience truss', y: 10.2, z: 8.6, min: -9, max: 9, base: 150 } } : {}),
     e1: { name: '1st electric', y: 8.8, z: 3.3, min: -8.2, max: 8.2, base: 200, elec: true, fly: 0 },
     e2: { name: '2nd electric', y: 8.8, z: 2.05, min: -8.2, max: 8.2, base: 250, elec: true, fly: 0 },
     e3: { name: '3rd electric', y: 8.8, z: 0.8, min: -8.2, max: 8.2, base: 300, elec: true, fly: 0 },
@@ -800,6 +801,12 @@ function kldTrack(name) {
   [-6, -2, 2, 6].forEach((x, i) => FIX.push(mk(451 + i, 'laser', 'e6', x, true)));
   [-7, -4, 4, 7].forEach((x, i) => FIX.push(mk(455 + i, 'beam', 'e6', x, true)));
   X6.forEach((x, i) => FIX.push(mk(551 + i, 'blinder', 'e8', x, true)));
+  if (CHURCH) {
+    // Extra church rig: front key light for the platform and the IMAG camera, a congregation wash, and floor beams behind the band.
+    [-5.4, -2.7, 2.7, 5.4].forEach((x, i) => FIX.push(mk(107 + i, 'profile', 'foh', x)));
+    [-7.9, -5.6, -3.4, -1.1, 1.1, 3.4, 5.6, 7.9].forEach((x, i) => FIX.push(mk(151 + i, 'wash', 'aud', x)));
+    [-8.2, -5.4, -2.2, 2.2, 5.4, 8.2].forEach((x, i) => FIX.push(mk(611 + i, 'beam', 'floor', x)));
+  }
   [-3, 3].forEach((x, i) => FIX.push(mk(607 + i, 'laser', 'floor', x)));
   const BAR_FLY = 7;
   const trussY = T => T.y + (T.fly || 0) * BAR_FLY;
@@ -986,13 +993,15 @@ function kldTrack(name) {
     if (f.type === 'blinder') Object.assign(d, kcol(3000));
     return d;
   }
-  const role = f => FLAT(f.type) ? f.type : f.rave ? 'rave-' + f.type : (f.type === 'laser' || f.type === 'strobe') ? f.type : (TRUSS[f.truss].floor || f.truss === 'e7') ? 'floor' : f.type;
+  const role = f => FLAT(f.type) ? f.type : f.rave ? 'rave-' + f.type : f.truss === 'aud' ? 'aud' : (f.type === 'beam' && TRUSS[f.truss].floor) ? 'floorbeam' : (f.type === 'laser' || f.type === 'strobe') ? f.type : (TRUSS[f.truss].floor || f.truss === 'e7') ? 'floor' : f.type;
   function resolveAt(f, at, act) {
     if (typeof at === 'function') at = at(f);
     if (at === 'actors') return act ? [act[f.n % 3][0], 1.5, act[f.n % 3][1]] : liveActor(f.n);
     if (at === 'actor2') return act ? [act[1][0], 1.5, act[1][1]] : liveActor(1);
     if (at === 'fan') return fanPt(f, f.x0);
     if (at === 'cs') return [0, 0.6, 0];
+    if (at === 'crowd') return [f.x0 * 1.25, 0.6, 15 + (f.n % 2) * 3];
+    if (at === 'up') return [f.x0 * 1.4, 12, 9];
     if (at === 'cyc') return [f.x0 * 1.1, 5.5, CYCZ];
     return at;
   }
@@ -1054,6 +1063,12 @@ function kldTrack(name) {
   const CROSS = { Preset: { dim: 60, k: 3600 }, Storm: { dim: 30, gel: 'L201' }, Lightning: { dim: 100, gel: 'N/C' }, Fireside: { dim: 60, gel: 'L147' }, Solo: { dim: 100, k: 3200 },
     Dream: { dim: 80, gel: 'L170' }, Rave: { dim: 100, gel: 'L128' }, Dusk: { dim: 70, gel: 'L170' }, Moonlight: { dim: 55, gel: 'L201' }, 'Curtain call': { dim: 100, k: 3200 } };
   LOOKS.forEach(L => { L[2].cross = CROSS[L[0]] || { dim: 80, k: 4000 }; });
+  // Congregation wash (audience truss) and floor beams behind the band, used in the church looks.
+  const AUD = { Preset: { dim: 30, k: 3200, at: 'crowd' }, Midday: { dim: 45, k: 4300, at: 'crowd' }, Morning: { dim: 20, k: 4300, at: 'crowd' }, Dream: { dim: 25, gel: 'L170', at: 'crowd' },
+    Rave: f => ({ dim: 85, gel: f.n % 2 ? 'L128' : 'R80', zoom: 30, at: 'crowd' }), Storm: { dim: 30, gel: 'L201', at: 'crowd' }, 'Curtain call': { dim: 60, k: 3200, at: 'crowd' }, Sunset: { dim: 18, gel: 'L147', at: 'crowd' } };
+  const FLOORBEAM = { Midday: { dim: 100, gel: 'N/C', at: 'up' }, Dawn: { dim: 50, gel: 'L147', at: 'up' }, Dream: { dim: 60, gel: 'L170', at: f => [f.x0, 12, -6.5] },
+    Rave: f => ({ dim: 100, gel: f.n % 2 ? 'L115' : 'L128', at: 'up' }), Storm: { dim: 100, gel: 'L201', at: 'up' }, Lightning: { dim: 100, gel: 'N/C', at: 'up' }, Concert: { dim: 100, at: 'up' } };
+  LOOKS.forEach(L => { L[2].aud = AUD[L[0]] || { at: 'crowd' }; L[2].floorbeam = FLOORBEAM[L[0]] || { at: 'up' }; });
   let cues = LOOKS.map(([name, fadeT, spec], i) => {
     const act = ACT[name] || ACT.Preset;
     return { num: i + 1, name, fade: fadeT, state: look(spec, act), cyc: !CYC_OUT.has(name), curtain: true, bars: snapBars(), layout: layoutFor(act, name) };
@@ -1315,7 +1330,7 @@ function kldTrack(name) {
   const inProg = (id, a) => !!(programmer[id] && a in programmer[id]);
   function outDim(f, over) {
     const d = over != null ? over : inProg(f.id, 'dim') ? programmer[f.id].dim : pb[f.id].dim * masters.seq / 100;
-    const gm = f.truss === 'foh' ? masters.foh : (TRUSS[f.truss] && TRUSS[f.truss].elec) ? masters.over : masters.floor;
+    const gm = f.truss === 'foh' || f.truss === 'aud' ? masters.foh : (TRUSS[f.truss] && TRUSS[f.truss].elec) ? masters.over : masters.floor;
     return d * gm / 100 * masters.gm / 100;
   }
 
@@ -2772,7 +2787,7 @@ function kldTrack(name) {
         }
         o.lens.material.color.setRGB(0.07 + r * d, 0.07 + g * d, 0.07 + b * d);
         o.baseMat.emissive.setHex(selection.includes(f.id) ? 0x8a5410 : 0x000000);
-        if (d > 0.002 && ty.power > 0) lit.push({ f, o, d, r, g, b, zoom, pri: d * ty.power * (TRUSS[f.truss].floor ? 0.3 : 1) });
+        if (d > 0.002 && ty.power > 0) lit.push({ f, o, d, r, g, b, zoom, pri: d * ty.power * (TRUSS[f.truss].floor ? 0.3 : f.truss === 'aud' ? 2.2 : 1) });
       });
       scene.updateMatrixWorld();
       { let tr = 0, tg = 0, tb = 0, tw = 0.0001; lit.forEach(L => { tr += L.r * L.d; tg += L.g * L.d; tb += L.b * L.d; tw += L.d; }); const k = Math.min(1, tw / 6); updateFog(now, [tr / tw * k, tg / tw * k, tb / tw * k]); }
