@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="eVnyXZMFPkAJoE9zYLuyPZcOrxxBSxo_JEMpdh30IOY">
 <meta name="description" content="Kings Lighting Design: church and stage lighting design in Egg Harbor Township, New Jersey. Live 3D lighting previews, cue programming and worship lighting for churches, theaters and events.">
-<link rel="canonical" href="https://noahking2097.github.io/kings-lighting-design-/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kings Lighting Design">
 <meta property="og:title" content="Kings Lighting Design · Church and Stage Lighting Design, NJ">
 <meta property="og:description" content="Kings Lighting Design: church and stage lighting design in Egg Harbor Township, New Jersey. Live 3D lighting previews, cue programming and worship lighting for churches, theaters and events.">
-<meta property="og:url" content="https://noahking2097.github.io/kings-lighting-design-/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kings Lighting Design","description":"Church and stage lighting design","url":"https://noahking2097.github.io/kings-lighting-design-/","email":"noahking110@gmail.com","telephone":"+1-609-703-2604","address":{"@type":"PostalAddress","streetAddress":"24 High School Drive","addressLocality":"Egg Harbor Township","addressRegion":"NJ","postalCode":"08234","addressCountry":"US"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Kings Lighting Design","description":"Church and stage lighting design","email":"noahking110@gmail.com","telephone":"+1-609-703-2604","address":{"@type":"PostalAddress","streetAddress":"24 High School Drive","addressLocality":"Egg Harbor Township","addressRegion":"NJ","postalCode":"08234","addressCountry":"US"}}</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Kings Lighting Design · Church and Stage Lighting Design, NJ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -112,6 +110,24 @@ a { color: inherit; }
 .ap-sec input[type="number"] { width: 64px; }
 .ap-note { flex-basis: 100%; color: var(--stage-muted); font: 12.5px/1.5 var(--f-body); }
 .ap-note code { font-family: var(--f-mono); color: var(--stage-fg); }
+.screens { border-top: 1px solid var(--stage-line); padding: 10px 12px; display: grid; gap: 10px; }
+.scr-head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.scr-live { font: 12px var(--f-mono); color: var(--stage-muted); margin-right: auto; }
+.scr-live b { color: #FF6B6B; font-weight: 500; }
+.scr-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.scr-thumb { flex: none; display: grid; gap: 4px; padding: 3px; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; color: var(--stage-muted); font: 10.5px var(--f-mono); text-align: left; }
+.scr-thumb canvas { width: 144px; height: 81px; border-radius: 2px; display: block; }
+.scr-thumb[aria-current="true"] { border-color: var(--sel); color: var(--sel); }
+.scr-thumb.live { border-color: #FF4D4D; }
+.scr-thumb.live span::after { content: " · LIVE"; color: #FF6B6B; }
+.scr-edit { display: grid; grid-template-columns: minmax(0, 384px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.scr-edit canvas#scr-preview { width: 100%; max-width: 384px; aspect-ratio: 16 / 9; height: auto; border-radius: 3px; border: 1px solid var(--c-edge); }
+.scr-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; }
+.scr-fields label { display: grid; gap: 3px; font: 10.5px var(--f-mono); color: var(--stage-muted); text-transform: uppercase; letter-spacing: .06em; min-width: 0; }
+.scr-fields .full { grid-column: 1 / -1; }
+.scr-fields label[hidden] { display: none; }
+.console .scr-fields input, .console .scr-fields textarea, .console .scr-fields select { font: 12.5px var(--f-mono); color: var(--stage-fg); background: #07080B; border: 1px solid var(--c-edge); border-radius: 3px; padding: 5px 6px; min-width: 0; width: 100%; color-scheme: dark; text-transform: none; letter-spacing: 0; resize: vertical; }
+@media (max-width: 760px) { .scr-edit { grid-template-columns: 1fr; } .scr-fields { grid-template-columns: 1fr 1fr; } }
 .pip { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 24px)); z-index: 40; background: #050608; border: 1px solid #2E3340; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
 .pip-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; background: #0D1016; border-bottom: 1px solid #242833; }
 .pip-cue { font: 12px var(--f-mono); color: #E9EBEF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -438,6 +454,37 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <button type="button" class="cbtn warn" id="p-bar-del">Remove bar</button>
           <span class="patch-count" id="p-count"></span>
         </div>
+        <div class="screens edit" id="screens-bar" role="group" aria-label="Screens" hidden>
+          <div class="scr-head">
+            <span class="patch-h">Screens</span>
+            <span class="scr-live">On screens: <b id="scr-live">Welcome</b></span>
+            <button type="button" class="cbtn" id="scr-prev">◂ Prev</button>
+            <button type="button" class="cbtn go" id="scr-next">Next slide ▸</button>
+            <button type="button" class="cbtn" id="scr-imag" aria-pressed="false" title="Live close-up of the worship leader or pastor">IMAG camera</button>
+            <button type="button" class="cbtn" id="scr-black" aria-pressed="false">Black</button>
+          </div>
+          <div class="scr-strip" id="scr-strip" role="list"></div>
+          <div class="scr-edit">
+            <canvas id="scr-preview" width="384" height="216" aria-label="Preview of the slide being edited"></canvas>
+            <div class="scr-fields">
+              <label class="full">Title<input type="text" id="sl-title" maxlength="60"></label>
+              <label class="full">Text (one line per row)<textarea id="sl-body" rows="3" maxlength="400"></textarea></label>
+              <label>Background<select id="sl-bg"></select></label>
+              <label>Text colour<select id="sl-color"></select></label>
+              <label>Layout<select id="sl-layout"><option value="center">Centre</option><option value="lower">Lower third</option><option value="top">Top</option></select></label>
+              <label>Type<select id="sl-kind"><option value="text">Text slide</option><option value="countdown">Countdown timer</option></select></label>
+              <label id="sl-min-wrap">Minutes<input type="number" id="sl-min" min="1" max="60" step="1"></label>
+              <div class="btn-row full">
+                <button type="button" class="cbtn go" id="sl-show">Show on screens</button>
+                <button type="button" class="cbtn" id="sl-new">New slide</button>
+                <button type="button" class="cbtn" id="sl-dup">Duplicate</button>
+                <button type="button" class="cbtn" id="sl-left">◂ Move</button>
+                <button type="button" class="cbtn" id="sl-right">Move ▸</button>
+                <button type="button" class="cbtn warn" id="sl-del">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="patch edit" role="group" aria-label="Set and actors">
           <span class="patch-h">Set</span>
           <label for="s-kind">Piece</label><select id="s-kind"></select>
@@ -509,7 +556,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
             <div class="keypad" id="keypad"></div>
           </div>
         </div>
-        <p class="c-help"><b>Full screen</b> fills your screen with the stage (Esc to leave), with Go and Back in the corner. Editing is locked for visitors; sign in as admin to change the rig, cues and set. <b>Rave mode</b> moves every light over the crowd in time to a 128 BPM beat, pulsing on each beat and changing colour every bar (with Crowd sound on you hear the beat too) (the Rave cue turns it on), and <b>Crowd sound</b> plays a live crowd: murmuring when seated, roaring when cheering and clapping for applause. Aim and the Crowd position preset can now point lights into the audience. When you scroll away from the stage, it follows you in a small floating window with Go and Back. The <b>Audience</b> menu in the Set bar makes the crowd sit, cheer or applaud, and cues remember it. The <b>Venue</b> menu switches between the mega church (thrust stage, LED wall, side screens, worship band and choir, arena seating) and the theater. The <b>Fog</b> fader runs two fog machines whose fog takes the colour of the lights and makes beams show; <b>Confetti</b> fires the cannons, and a cue can fire them too. <b>View: Performer</b> puts you on stage looking out at the crowd. The audience sits in raked rows in front of the stage; the <b>House</b> fader sets the house lights, and each cue stores its house level (full for the Preset, out when the show starts). In the church venue the cue list runs like a Sunday service (walk-in, songs by section, prayer, message, response, benediction, walk-out); each cue has a label, time, auto-follow and an operator note, and admins can change them in <b>Edit cue</b> or insert point cues like 4.5. Admins can undo with <b>Ctrl+Z</b> (redo with Ctrl+Shift+Z or Ctrl+Y), and the <b>admin tools</b> above the stage publish the show to the website, set a banner, and choose what visitors can do. Your cues, rig and set save in this browser automatically; <b>Reset show</b> brings back the demo. The lit cross is light <b>Cross</b> in the fixture sheet (and the Cross group): give it any colour or level from the colour presets, encoders or command line, and each cue keeps it. New light types in the Patch list: <b>Blinder</b> (a warm 4-lite audience light; hold <b>Blinder hit</b> to flash every blinder to full), <b>LED strobe</b> and <b>Laser</b> (a fan of beams; Zoom sets the fan width and Ballyhoo spins it). The <b>Shutter</b> encoder page sets a strobe rate on any light; for safety the preview flashes no more than 3 times a second, and not at all if your device is set to reduce motion. <b>Masking off</b> hides the border and the wall above the stage so you can see the bars, and <b>Fly bar in / out</b> flies the electric picked in Position, lights and all. The Set list also has flying scenery: painted drops, a scrim, a border, a chandelier, a moon and a show sign. Move the view with <b>Orbit</b>, <b>Pan</b> (or right-drag / Shift-drag) and the mouse wheel; double-click resets it. Build a set with the <b>Set</b> bar: add scenery, furniture and actors, use the <b>Set</b> tool to drag them around, <b>Rotate 45°</b> to turn them and <b>Fly in / out</b> to fly scenery above the stage. <b>Curtain</b> opens and closes the main curtain. Each stored cue remembers where the set and actors stand, which pieces are flown, the cyc and the curtain, so the stage changes between scenes. Use <b>Add bar</b> and <b>Remove bar</b> to hang or strike electrics, and <b>Cyc in / out</b> to fly the cyclorama. Use <b>Patch</b> to add lights from the type list (moving spots, washes and beams, profiles, Fresnels and LED PARs) to any truss, change the type of selected lights, or remove them. Select lights by clicking their tags on the stage, rows in the fixture sheet, or a group. Turn the encoders (drag up and down, scroll, or use arrow keys) to set dimmer, pan, tilt, zoom and color. Use <b>Aim</b> and click the stage to point the selected lights at that spot. Press <b>Store</b> to save the look as a new cue, then <b>Go</b> and <b>Back</b> to play the cue list. The command line accepts console syntax such as <kbd>Group 2 At 80</kbd>, <kbd>1 Thru 3 @ Full</kbd>, <kbd>Store Cue 6</kbd> and <kbd>Cue 3</kbd>.</p>
+        <p class="c-help"><b>Full screen</b> fills your screen with the stage (Esc to leave), with Go and Back in the corner. Editing is locked for visitors; sign in as admin to change the rig, cues and set. <b>Rave mode</b> moves every light over the crowd in time to a 128 BPM beat, pulsing on each beat and changing colour every bar (with Crowd sound on you hear the beat too) (the Rave cue turns it on), and <b>Crowd sound</b> plays a live crowd: murmuring when seated, roaring when cheering and clapping for applause. Aim and the Crowd position preset can now point lights into the audience. When you scroll away from the stage, it follows you in a small floating window with Go and Back. The <b>Audience</b> menu in the Set bar makes the crowd sit, cheer or applaud, and cues remember it. The <b>Venue</b> menu switches between the mega church (thrust stage, LED wall, side screens, worship band and choir, arena seating) and the theater. The <b>Fog</b> fader runs two fog machines whose fog takes the colour of the lights and makes beams show; <b>Confetti</b> fires the cannons, and a cue can fire them too. <b>View: Performer</b> puts you on stage looking out at the crowd. The audience sits in raked rows in front of the stage; the <b>House</b> fader sets the house lights, and each cue stores its house level (full for the Preset, out when the show starts). The <b>Screens</b> panel (church venue, admin) edits the slide deck for the side screens: titles, lyrics, backgrounds, a countdown timer, and an <b>IMAG camera</b> close-up of the worship leader; cues remember what is on the screens. In the church venue the cue list runs like a Sunday service (walk-in, songs by section, prayer, message, response, benediction, walk-out); each cue has a label, time, auto-follow and an operator note, and admins can change them in <b>Edit cue</b> or insert point cues like 4.5. Admins can undo with <b>Ctrl+Z</b> (redo with Ctrl+Shift+Z or Ctrl+Y), and the <b>admin tools</b> above the stage publish the show to the website, set a banner, and choose what visitors can do. Your cues, rig and set save in this browser automatically; <b>Reset show</b> brings back the demo. The lit cross is light <b>Cross</b> in the fixture sheet (and the Cross group): give it any colour or level from the colour presets, encoders or command line, and each cue keeps it. New light types in the Patch list: <b>Blinder</b> (a warm 4-lite audience light; hold <b>Blinder hit</b> to flash every blinder to full), <b>LED strobe</b> and <b>Laser</b> (a fan of beams; Zoom sets the fan width and Ballyhoo spins it). The <b>Shutter</b> encoder page sets a strobe rate on any light; for safety the preview flashes no more than 3 times a second, and not at all if your device is set to reduce motion. <b>Masking off</b> hides the border and the wall above the stage so you can see the bars, and <b>Fly bar in / out</b> flies the electric picked in Position, lights and all. The Set list also has flying scenery: painted drops, a scrim, a border, a chandelier, a moon and a show sign. Move the view with <b>Orbit</b>, <b>Pan</b> (or right-drag / Shift-drag) and the mouse wheel; double-click resets it. Build a set with the <b>Set</b> bar: add scenery, furniture and actors, use the <b>Set</b> tool to drag them around, <b>Rotate 45°</b> to turn them and <b>Fly in / out</b> to fly scenery above the stage. <b>Curtain</b> opens and closes the main curtain. Each stored cue remembers where the set and actors stand, which pieces are flown, the cyc and the curtain, so the stage changes between scenes. Use <b>Add bar</b> and <b>Remove bar</b> to hang or strike electrics, and <b>Cyc in / out</b> to fly the cyclorama. Use <b>Patch</b> to add lights from the type list (moving spots, washes and beams, profiles, Fresnels and LED PARs) to any truss, change the type of selected lights, or remove them. Select lights by clicking their tags on the stage, rows in the fixture sheet, or a group. Turn the encoders (drag up and down, scroll, or use arrow keys) to set dimmer, pan, tilt, zoom and color. Use <b>Aim</b> and click the stage to point the selected lights at that spot. Press <b>Store</b> to save the look as a new cue, then <b>Go</b> and <b>Back</b> to play the cue list. The command line accepts console syntax such as <kbd>Group 2 At 80</kbd>, <kbd>1 Thru 3 @ Full</kbd>, <kbd>Store Cue 6</kbd> and <kbd>Cue 3</kbd>.</p>
       </div>
     </div>
   </div>
@@ -1039,6 +1086,64 @@ function kldTrack(name) {
     ];
     cues = PLAN.map(([name, song, look, t, follow, note, o], i) => Object.assign(clone(L[look] || L.Preset), { num: i + 1, name, song, fade: t, follow, note }, o));
   }
+  // ---- Screens: a slide deck for the side screens, plus an IMAG camera ----
+  const SLIDE_BG = { night: ['Night blue', '#0d1b3a', '#3a1450'], dawn: ['Dawn', '#2b1a3a', '#d86a4a'], violet: ['Violet', '#1a0f3a', '#6a2ab0'], teal: ['Teal', '#062a33', '#0e7a7a'],
+    gold: ['Gold', '#2a1a05', '#a8741a'], deep: ['Deep navy', '#05070d', '#152238'], forest: ['Forest', '#06180f', '#1f5a3a'], black: ['Black', '#000000', '#000000'], light: ['Light', '#f2efe8', '#d9d2c4'] };
+  const SLIDE_INK = { white: ['White', '#ffffff'], warm: ['Warm white', '#ffe6b8'], gold: ['Gold', '#f2c94c'], dark: ['Dark', '#14171c'] };
+  let DECK = [
+    { id: 's1', title: 'WELCOME HOME', body: 'We are glad you are here', bg: 'night', color: 'white', layout: 'center', kind: 'text' },
+    { id: 's2', title: 'SERVICE STARTS IN', body: '', bg: 'violet', color: 'white', layout: 'center', kind: 'countdown', minutes: 5 },
+    { id: 's3', title: '', body: 'Morning breaks, the light comes in\nEvery heart awake again', bg: 'dawn', color: 'white', layout: 'center', kind: 'text' },
+    { id: 's4', title: '', body: 'Lift it up, lift it high\nSing it out, we are alive', bg: 'violet', color: 'white', layout: 'center', kind: 'text' },
+    { id: 's5', title: '', body: 'Here in the quiet, here in the light\nWe will stand and we will rise', bg: 'deep', color: 'warm', layout: 'center', kind: 'text' },
+    { id: 's6', title: '', body: 'Clap your hands, raise a sound\nJoy is here, the walls come down', bg: 'gold', color: 'white', layout: 'center', kind: 'text' },
+    { id: 's7', title: 'LET US PRAY', body: '', bg: 'deep', color: 'warm', layout: 'center', kind: 'text' },
+    { id: 's8', title: 'THIS WEEK', body: 'Youth night · Friday 7 PM\nVolunteer lunch · Sunday after service', bg: 'teal', color: 'white', layout: 'center', kind: 'text' },
+    { id: 's9', title: 'GIVE', body: 'Give online or at the welcome desk\nThank you for your generosity', bg: 'gold', color: 'white', layout: 'center', kind: 'text' },
+    { id: 's10', title: 'THANKS FOR COMING', body: 'See you next Sunday', bg: 'night', color: 'white', layout: 'center', kind: 'text' }
+  ];
+  let slideSeq = 20;
+  let screenLive = { mode: 'slide', id: 's1' }, cdEnd = 0, editSlide = 's1';
+  const SCREEN_BY_CUE = { 'Walk-in': ['slide', 's1'], Countdown: ['slide', 's2'], Welcome: ['slide', 's1'], Intro: ['imag'], Verse: ['slide', 's3'], Chorus: ['slide', 's4'],
+    Bridge: ['slide', 's5'], Celebration: ['slide', 's6'], Prayer: ['slide', 's7'], Announcements: ['slide', 's8'], Offering: ['slide', 's9'], Message: ['imag'],
+    Response: ['imag'], 'Closing song': ['slide', 's4'], Benediction: ['imag'], 'Walk-out': ['slide', 's10'] };
+  if (CHURCH) cues.forEach(c => { const v = SCREEN_BY_CUE[c.name]; if (v) c.screen = { mode: v[0], id: v[1] || null }; });
+  function wrapLines(ctx, text, maxW) {
+    const out = [];
+    text.split('\n').forEach(par => {
+      let line = '';
+      par.split(/\s+/).filter(Boolean).forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+  // Draws one slide; cdMs (milliseconds left) is shown on countdown slides.
+  function drawSlide(ctx, W, H, sl, cdMs) {
+    if (!sl) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); return; }
+    const bg = SLIDE_BG[sl.bg] || SLIDE_BG.night, ink = (SLIDE_INK[sl.color] || SLIDE_INK.white)[1];
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, bg[1]); g.addColorStop(1, bg[2]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, W * 0.7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink;
+    const TF = '700 ' + Math.round(H * 0.12) + 'px "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif';
+    const BF = '500 ' + Math.round(H * 0.068) + 'px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
+    ctx.font = TF; const tl = sl.title ? wrapLines(ctx, sl.title, W * 0.86) : [];
+    let body = sl.body || '', bodyFont = BF;
+    if (sl.kind === 'countdown') {
+      const ms = cdMs != null ? cdMs : (sl.minutes || 5) * 60000, sec = Math.max(0, Math.ceil(ms / 1000));
+      body = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); bodyFont = '700 ' + Math.round(H * 0.24) + 'px "JetBrains Mono", ui-monospace, monospace';
+    }
+    ctx.font = bodyFont; const bl = body ? wrapLines(ctx, body, W * 0.86) : [];
+    const th = H * 0.14, bh = sl.kind === 'countdown' ? H * 0.28 : H * 0.09;
+    const total = tl.length * th + (tl.length && bl.length ? H * 0.04 : 0) + bl.length * bh;
+    let y = sl.layout === 'top' ? H * 0.12 : sl.layout === 'lower' ? H * 0.95 - total : (H - total) / 2;
+    if (sl.layout === 'lower') { ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, y - H * 0.04, W, total + H * 0.08); ctx.fillStyle = ink; }
+    ctx.font = TF; tl.forEach(l => { ctx.fillText(l, W / 2, y + th / 2); y += th; });
+    if (tl.length && bl.length) y += H * 0.04;
+    ctx.font = bodyFont; ctx.globalAlpha = tl.length && sl.kind !== 'countdown' ? 0.88 : 1;
+    bl.forEach(l => { ctx.fillText(l, W / 2, y + bh / 2); y += bh; }); ctx.globalAlpha = 1;
+  }
   Object.entries(cues[0].layout).forEach(([id, p]) => { const o = SET.find(x => x.id === id); if (o) Object.assign(o, p); });
   // Saved show: the rig, cues and set are kept in this browser between visits.
   const SAVE_KEY = 'kld-previs-show-v2';
@@ -1065,6 +1170,7 @@ function kldTrack(name) {
       if (!FIX.some(x => x.type === 'cross')) FIX.push(mk(FIX.reduce((m, x) => Math.max(m, x.id), 0) + 1, 'cross', null, 0));
       reindex();
       cues = d.cues; SET = d.set; setSeq = d.seq || 50;
+      if (Array.isArray(d.deck) && d.deck.length) DECK = d.deck;
       SETTINGS = Object.assign(clone(DEFAULT_SETTINGS), d.settings || {});
       return d;
     } catch (e) { return null; }
@@ -1079,7 +1185,7 @@ function kldTrack(name) {
   function saveShow() {
     if (!isAdmin) return;
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, fix: FIX.map(f => ({ id: f.id, type: f.type, truss: f.truss, x0: f.x0, rave: f.rave })), truss: TRUSS, cues, set: SET, seq: setSeq, cur: curIdx, cyc: cycIn, curtain: curtainOpen, settings: SETTINGS }));
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, fix: FIX.map(f => ({ id: f.id, type: f.type, truss: f.truss, x0: f.x0, rave: f.rave })), truss: TRUSS, cues, set: SET, seq: setSeq, cur: curIdx, cyc: cycIn, curtain: curtainOpen, settings: SETTINGS, deck: DECK }));
       $('save-state').textContent = 'Saved in this browser';
     } catch (e) { $('save-state').textContent = 'Could not save in this browser'; }
   }
@@ -1091,7 +1197,7 @@ function kldTrack(name) {
   function showSnap() {
     return { truss: TRUSS, fix: FIX.map(f => ({ id: f.id, type: f.type, truss: f.truss, x0: f.x0, rave: f.rave })), cues, cur: curIdx, set: SET, seq: setSeq,
       masters: { gm: masters.gm, seq: masters.seq, foh: masters.foh, over: masters.over, floor: masters.floor, haze: masters.haze, fog: masters.fog, house: masters.house },
-      fx: [...fxActive], cyc: cycIn, curtain: curtainOpen, crowd: crowdMode, rave: raveMode, settings: SETTINGS };
+      fx: [...fxActive], cyc: cycIn, curtain: curtainOpen, crowd: crowdMode, rave: raveMode, settings: SETTINGS, deck: DECK, screen: screenLive };
   }
   const fullSnap = () => JSON.stringify(Object.assign(showSnap(), { prog: programmer, sel: selection }));
   function remember(tag) {
@@ -1156,6 +1262,9 @@ function kldTrack(name) {
       if (d.crowd) setCrowd(d.crowd, true);
       if (d.rave != null) setRave(d.rave, true);
       if (d.settings) SETTINGS = Object.assign(clone(DEFAULT_SETTINGS), d.settings);
+      if (Array.isArray(d.deck) && d.deck.length) { DECK = clone(d.deck); if (!DECK.some(x => x.id === editSlide)) editSlide = DECK[0].id; }
+      if (d.screen) setScreen(d.screen.mode, d.screen.id, true);
+      buildStrip();
       rebuildPatch(); buildFxPool(); applySettings(); changed();
     } finally { restoring = false; }
   }
@@ -1390,6 +1499,7 @@ function kldTrack(name) {
     $('q-confetti').checked = !!c.confetti;
     if (c.confetti && scene3d) { scene3d.fireConfetti(); cannon(); }
     if (c.house != null) { const dur = instant || c.fade <= 0 ? 0 : Math.max(c.fade, 3); if (!dur) { masters.house = c.house; houseAnim = null; syncHouse(); } else houseAnim = { from: masters.house, to: c.house, t0: performance.now(), dur: dur * 1000 }; }
+    if (c.screen) setScreen(c.screen.mode, c.screen.id, true);
     if (c.fx) { fxActive = new Set(c.fx.filter(id => fxLib.some(x => x.id === id))); buildFxPool(); }
     if (c.layout) startLayout(c.layout, instant ? 0 : c.fade);
     fb('Cue ' + c.num + ' · ' + c.name + (instant || c.fade <= 0 ? '' : ' (' + c.fade + ' s)'));
@@ -1409,8 +1519,8 @@ function kldTrack(name) {
     if (num == null) num = cues.length ? Math.floor(Math.max(...cues.map(c => c.num))) + 1 : 1;
     const t = Math.max(0, +$('fade').value || 0);
     let c = cues.find(x => x.num === num);
-    if (c) { c.state = state; c.fade = t; c.cyc = cycIn; c.curtain = curtainOpen; c.bars = snapBars(); c.fx = [...fxActive]; c.house = masters.house; c.crowd = crowdMode; c.rave = raveMode; c.fog = masters.fog; c.confetti = $('q-confetti').checked; c.layout = snapLayout(); }
-    else { c = { num, name: 'Cue ' + num, fade: t, state, cyc: cycIn, curtain: curtainOpen, bars: snapBars(), fx: [...fxActive], house: masters.house, crowd: crowdMode, rave: raveMode, fog: masters.fog, confetti: $('q-confetti').checked, layout: snapLayout() }; cues.push(c); cues.sort((a, b) => a.num - b.num); }
+    if (c) { c.state = state; c.fade = t; c.cyc = cycIn; c.curtain = curtainOpen; c.bars = snapBars(); c.fx = [...fxActive]; c.house = masters.house; c.crowd = crowdMode; c.rave = raveMode; c.screen = clone(screenLive); c.fog = masters.fog; c.confetti = $('q-confetti').checked; c.layout = snapLayout(); }
+    else { c = { num, name: 'Cue ' + num, fade: t, state, cyc: cycIn, curtain: curtainOpen, bars: snapBars(), fx: [...fxActive], house: masters.house, crowd: crowdMode, rave: raveMode, screen: clone(screenLive), fog: masters.fog, confetti: $('q-confetti').checked, layout: snapLayout() }; cues.push(c); cues.sort((a, b) => a.num - b.num); }
     curIdx = cues.indexOf(c); pb = clone(state); fade = null; lay = null; programmer = {};
     fb('Stored cue ' + num + ' (' + t + ' s fade) with the lights, set positions and cyc ' + (cycIn ? 'in' : 'out') + '. Programmer cleared');
     changed();
@@ -2322,6 +2432,39 @@ function kldTrack(name) {
     function flyCyc(isIn, now) { cycTarget = isIn ? 5.25 : 19; if (reduceMotion || now) cycY = cycTarget; dirty = true; }
     function showMasking(on) { masking.forEach(m => { m.visible = on && !CHURCH; }); dirty = true; }
     showMasking(false);
+    // Screen content: a canvas for slides, and a render target the IMAG camera draws into.
+    const scrCanvas = document.createElement('canvas'); scrCanvas.width = 1024; scrCanvas.height = 576;
+    const scrTex = new THREE.CanvasTexture(scrCanvas); scrTex.encoding = THREE.sRGBEncoding;
+    const scrMat = new THREE.MeshBasicMaterial({ map: scrTex });
+    const screenMeshes = [];
+    const imagRT = new THREE.WebGLRenderTarget(640, 360); imagRT.texture.encoding = THREE.sRGBEncoding;
+    const imagCam = new THREE.PerspectiveCamera(9, 16 / 9, 0.1, 90);
+    let scrKey = '', imagFrame = 0;
+    function updateScreens(now) {
+      if (!screenMeshes.length) return;
+      if (screenLive.mode === 'imag') {
+        if (scrMat.map !== imagRT.texture) { scrMat.map = imagRT.texture; scrKey = 'imag'; }
+        if (++imagFrame % 2) return; // the close-up camera renders every other frame
+        const who = SET.find(o => o.kind === 'singer') || SET.find(o => PIECES[o.kind].actor) || { x: 0, z: 0, fly: 0 };
+        imagCam.position.set(who.x * 0.35, 5.4, CHURCH ? 15.5 : 13); imagCam.lookAt(who.x, 1.45, who.z);
+        screenMeshes.forEach(m => { m.visible = false; });
+        renderer.setRenderTarget(imagRT); renderer.render(scene, imagCam); renderer.setRenderTarget(null);
+        screenMeshes.forEach(m => { m.visible = true; });
+        return;
+      }
+      const sl = screenLive.mode === 'slide' ? DECK.find(x => x.id === screenLive.id) : null;
+      const cd = sl && sl.kind === 'countdown' ? Math.max(0, cdEnd - Date.now()) : null;
+      const key = screenLive.mode + ':' + (sl ? JSON.stringify(sl) : '') + ':' + (cd != null ? Math.ceil(cd / 1000) : '');
+      if (scrMat.map !== scrTex) scrMat.map = scrTex;
+      if (key === scrKey) return;
+      scrKey = key; drawSlide(scrCanvas.getContext('2d'), 1024, 576, sl, cd); scrTex.needsUpdate = true;
+    }
+    function screenBusy() {
+      if (!screenMeshes.length) return false;
+      if (screenLive.mode === 'imag') return true;
+      const sl = screenLive.mode === 'slide' && DECK.find(x => x.id === screenLive.id);
+      return !!(sl && sl.kind === 'countdown' && cdEnd > Date.now() - 1000);
+    }
     if (CHURCH) {
       theaterOnly.forEach(m => { m.visible = false; });
       const dark = new THREE.MeshStandardMaterial({ color: 0x101114, roughness: 0.95 });
@@ -2340,16 +2483,9 @@ function kldTrack(name) {
       backWall.material.map = null; backWall.material.color.setHex(0x121318); backWall.material.needsUpdate = true;
       backWall.scale.set(2.4, 1.6, 1); backWall.position.y = 9;
       // Side screens (IMAG) angled toward the seats
-      const sc = document.createElement('canvas'); sc.width = 1024; sc.height = 576; const sx2 = sc.getContext('2d');
-      const sg = sx2.createLinearGradient(0, 0, 1024, 576); sg.addColorStop(0, '#0d1b3a'); sg.addColorStop(1, '#3a1450');
-      sx2.fillStyle = sg; sx2.fillRect(0, 0, 1024, 576);
-      sx2.fillStyle = '#ffffff'; sx2.textAlign = 'center'; sx2.textBaseline = 'middle';
-      sx2.font = 'bold 120px Georgia, serif'; sx2.fillText('WELCOME HOME', 512, 250);
-      sx2.font = '44px Georgia, serif'; sx2.fillStyle = 'rgba(255,255,255,.8)'; sx2.fillText('We are glad you are here', 512, 370);
-      const screenTex = new THREE.CanvasTexture(sc); screenTex.encoding = THREE.sRGBEncoding;
       [-1, 1].forEach(sd => {
         const g = new THREE.Group(); g.position.set(sd * 14.2, 7.6, 2.2); g.rotation.y = -sd * 0.42; scene.add(g);
-        const scr = new THREE.Mesh(new THREE.PlaneGeometry(8, 4.5), new THREE.MeshBasicMaterial({ map: screenTex })); g.add(scr);
+        const scr = new THREE.Mesh(new THREE.PlaneGeometry(8, 4.5), scrMat); g.add(scr); screenMeshes.push(scr);
         const fr = new THREE.Mesh(new THREE.BoxGeometry(8.4, 4.9, 0.2), dark); fr.position.z = -0.12; g.add(fr);
       });
       // Room: wide side walls and a bigger floor for arena seating
@@ -2651,6 +2787,7 @@ function kldTrack(name) {
       if (curtAnim) { const k = Math.min(1, (performance.now() - curtAnim.t0) / curtAnim.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; curtV = curtAnim.from + (curtT - curtAnim.from) * e; placeCurtain(); if (k >= 1) curtAnim = null; }
       cyc.position.y = cycY;
       placeCam();
+      updateScreens(now);
       renderer.render(scene, camera);
       const w = vp.clientWidth, h = vp.clientHeight;
       Object.entries(bars).forEach(([key, b]) => {
@@ -2676,7 +2813,7 @@ function kldTrack(name) {
       });
     }
     resize();
-    return { render, setView, crowdBusy, raveBusy, fogBusy, confBusy, fireConfetti, moveTo, isStrobing: () => strobing, addFixture, removeFixture, addBar, removeBar, flyCyc, moveCurtain, showMasking, busy, addSet, removeSet };
+    return { render, setView, screenBusy, refreshScreens: () => { scrKey = ''; dirty = true; }, crowdBusy, raveBusy, fogBusy, confBusy, fireConfetti, moveTo, isStrobing: () => strobing, addFixture, removeFixture, addBar, removeBar, flyCyc, moveCurtain, showMasking, busy, addSet, removeSet };
   }
 
   try { scene3d = build3D(); }
@@ -2751,6 +2888,7 @@ function kldTrack(name) {
     document.querySelectorAll('.console .edit button, .console .edit input, .console .edit select, .console .edit-tool').forEach(el => { el.disabled = locked; });
     document.querySelectorAll('.console .edit [tabindex]').forEach(el => { el.tabIndex = locked ? -1 : 0; });
     $('auth-fields').hidden = !locked; $('auth-fields').style.display = locked ? 'contents' : 'none';
+    $('screens-bar').hidden = locked || !CHURCH;
     $('a-out').hidden = locked; $('a-visitors').hidden = locked; $('admin-panel').hidden = locked; $('cue-edit').hidden = locked;
     if (locked && editingText) setEditText(false);
     $('save-state').textContent = locked ? 'Sign in as admin to change and save the show' : 'Your cues, rig and set save in this browser';
@@ -2781,6 +2919,94 @@ function kldTrack(name) {
   try { if (localStorage.getItem(ADMIN_KEY) === ADMIN_HASH) { isAdmin = true; $('a-msg').textContent = 'Signed in on this device.'; } } catch (err) {}
   applyLock();
   fxReady = true; buildFxPool();
+
+  // ---- Screens panel: pick, edit and send slides; IMAG; black ----
+  Object.entries(SLIDE_BG).forEach(([k, v]) => $('sl-bg').add(new Option(v[0], k)));
+  Object.entries(SLIDE_INK).forEach(([k, v]) => $('sl-color').add(new Option(v[0], k)));
+  const slideName = sl => sl ? (sl.title || (sl.body || '').split('\n')[0] || 'Untitled').slice(0, 28) : '';
+  function setScreen(mode, id, quiet) {
+    if (mode === 'slide' && !DECK.some(x => x.id === id)) { if (!DECK.length) mode = 'black'; else id = DECK[0].id; }
+    const sl = mode === 'slide' ? DECK.find(x => x.id === id) : null;
+    if (sl && sl.kind === 'countdown' && !(screenLive.mode === 'slide' && screenLive.id === id)) cdEnd = Date.now() + (sl.minutes || 5) * 60000;
+    screenLive = { mode, id: mode === 'slide' ? id : null };
+    $('scr-live').textContent = mode === 'imag' ? 'IMAG camera' : mode === 'black' ? 'Black' : slideName(sl);
+    $('scr-imag').setAttribute('aria-pressed', mode === 'imag'); $('scr-black').setAttribute('aria-pressed', mode === 'black');
+    document.querySelectorAll('.scr-thumb').forEach(t => t.classList.toggle('live', mode === 'slide' && t.dataset.id === id));
+    if (scene3d) scene3d.refreshScreens();
+    if (!quiet) fb('Screens: ' + $('scr-live').textContent + '. Store to keep it in the cue');
+    changed();
+  }
+  function cdFor(sl) { return sl && sl.kind === 'countdown' && screenLive.mode === 'slide' && screenLive.id === sl.id ? Math.max(0, cdEnd - Date.now()) : null; }
+  function buildStrip() {
+    const box = $('scr-strip'); box.innerHTML = '';
+    DECK.forEach((sl, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'scr-thumb'; b.dataset.id = sl.id; b.setAttribute('role', 'listitem');
+      b.setAttribute('aria-current', sl.id === editSlide); b.classList.toggle('live', screenLive.mode === 'slide' && screenLive.id === sl.id);
+      b.title = 'Click to edit, double-click to show on screens';
+      const cv = document.createElement('canvas'); cv.width = 288; cv.height = 162; drawSlide(cv.getContext('2d'), 288, 162, sl, cdFor(sl));
+      const lb = document.createElement('span'); lb.textContent = (i + 1) + ' · ' + slideName(sl);
+      b.append(cv, lb);
+      b.addEventListener('click', () => { editSlide = sl.id; fillSlideEdit(); buildStrip(); });
+      b.addEventListener('dblclick', () => setScreen('slide', sl.id));
+      box.appendChild(b);
+    });
+    fillSlideEdit();
+  }
+  function fillSlideEdit() {
+    const sl = DECK.find(x => x.id === editSlide); const pv = $('scr-preview').getContext('2d');
+    drawSlide(pv, 384, 216, sl, cdFor(sl));
+    if (!sl) return;
+    [['sl-title', sl.title || ''], ['sl-body', sl.body || ''], ['sl-bg', sl.bg], ['sl-color', sl.color], ['sl-layout', sl.layout || 'center'], ['sl-kind', sl.kind || 'text'], ['sl-min', sl.minutes || 5]]
+      .forEach(([id, v]) => { if (document.activeElement !== $(id)) $(id).value = v; });
+    $('sl-min-wrap').hidden = sl.kind !== 'countdown';
+  }
+  [['sl-title', 'title'], ['sl-body', 'body'], ['sl-bg', 'bg'], ['sl-color', 'color'], ['sl-layout', 'layout'], ['sl-kind', 'kind'], ['sl-min', 'minutes']].forEach(([id, key]) => {
+    $(id).addEventListener('input', () => {
+      const sl = DECK.find(x => x.id === editSlide); if (!sl || !isAdmin) return;
+      remember('slide-' + key);
+      sl[key] = key === 'minutes' ? clamp(Math.round(+$(id).value || 5), 1, 60) : $(id).value;
+      if (key === 'minutes' && screenLive.id === sl.id) cdEnd = Date.now() + sl.minutes * 60000;
+      if (scene3d) scene3d.refreshScreens();
+      const t = document.querySelector('.scr-thumb[data-id="' + sl.id + '"]');
+      if (t) { drawSlide(t.querySelector('canvas').getContext('2d'), 288, 162, sl, cdFor(sl)); t.querySelector('span').textContent = (DECK.indexOf(sl) + 1) + ' · ' + slideName(sl); }
+      $('sl-min-wrap').hidden = sl.kind !== 'countdown';
+      drawSlide($('scr-preview').getContext('2d'), 384, 216, sl, cdFor(sl)); changed();
+    });
+  });
+  $('sl-show').addEventListener('click', () => { remember('screen'); setScreen('slide', editSlide); });
+  $('scr-imag').addEventListener('click', () => { remember('screen'); setScreen(screenLive.mode === 'imag' ? 'slide' : 'imag', screenLive.mode === 'imag' ? editSlide : null); });
+  $('scr-black').addEventListener('click', () => { remember('screen'); setScreen(screenLive.mode === 'black' ? 'slide' : 'black', screenLive.mode === 'black' ? editSlide : null); });
+  function stepSlide(d) {
+    if (!DECK.length) return;
+    const i = DECK.findIndex(x => x.id === (screenLive.mode === 'slide' ? screenLive.id : editSlide));
+    const n = clamp((i < 0 ? 0 : i) + d, 0, DECK.length - 1);
+    remember('screen'); editSlide = DECK[n].id; setScreen('slide', DECK[n].id); buildStrip();
+  }
+  $('scr-next').addEventListener('click', () => stepSlide(1));
+  $('scr-prev').addEventListener('click', () => stepSlide(-1));
+  $('sl-new').addEventListener('click', () => {
+    remember('slide-new'); const i = DECK.findIndex(x => x.id === editSlide);
+    const sl = { id: 's' + (++slideSeq) + '-' + Date.now().toString(36).slice(-3), title: 'NEW SLIDE', body: 'Type your words here', bg: 'night', color: 'white', layout: 'center', kind: 'text' };
+    DECK.splice(i + 1, 0, sl); editSlide = sl.id; buildStrip(); changed(); fb('Slide added. Edit it on the right, then Show on screens');
+  });
+  $('sl-dup').addEventListener('click', () => {
+    const src = DECK.find(x => x.id === editSlide); if (!src) return;
+    remember('slide-dup'); const sl = Object.assign(clone(src), { id: 's' + (++slideSeq) + '-' + Date.now().toString(36).slice(-3) });
+    DECK.splice(DECK.indexOf(src) + 1, 0, sl); editSlide = sl.id; buildStrip(); changed();
+  });
+  const moveSlide = d => { const i = DECK.findIndex(x => x.id === editSlide), j = i + d; if (i < 0 || j < 0 || j >= DECK.length) return; remember('slide-move'); [DECK[i], DECK[j]] = [DECK[j], DECK[i]]; buildStrip(); changed(); };
+  $('sl-left').addEventListener('click', () => moveSlide(-1));
+  $('sl-right').addEventListener('click', () => moveSlide(1));
+  $('sl-del').addEventListener('click', () => {
+    const i = DECK.findIndex(x => x.id === editSlide); if (i < 0) return;
+    if (DECK.length === 1) { fb('Keep at least one slide', true); return; }
+    remember('slide-del'); const gone = DECK.splice(i, 1)[0]; editSlide = DECK[Math.min(i, DECK.length - 1)].id;
+    if (screenLive.id === gone.id) setScreen('slide', editSlide, true);
+    buildStrip(); changed(); fb('Slide deleted. Ctrl+Z brings it back');
+  });
+  setInterval(() => { if (CHURCH && screenLive.mode === 'slide' && cdEnd > Date.now() - 1000 && !$('screens-bar').hidden) fillSlideEdit(); }, 1000);
+  if (CHURCH) { const c0 = cues[curIdx]; setScreen(c0 && c0.screen ? c0.screen.mode : 'slide', c0 && c0.screen ? c0.screen.id : 's1', true); buildStrip(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (scene3d) scene3d.refreshScreens(); if (CHURCH) buildStrip(); });
   $('b-undo').addEventListener('click', undo);
   $('b-redo').addEventListener('click', redo);
 
@@ -3094,7 +3320,7 @@ function kldTrack(name) {
       syncHouse(); changed();
     }
     if (saveDirty && now - lastSave > 1500) { lastSave = now; saveDirty = false; saveShow(); }
-    if (scene3d && (dirty || fx || scene3d.busy() || scene3d.crowdBusy() || scene3d.raveBusy() || scene3d.fogBusy() || scene3d.confBusy() || scene3d.isStrobing() || (fxActive.size && !reduceMotion))) { scene3d.render(now); dirty = false; }
+    if (scene3d && (dirty || fx || scene3d.busy() || scene3d.crowdBusy() || scene3d.raveBusy() || scene3d.fogBusy() || scene3d.confBusy() || scene3d.screenBusy() || scene3d.isStrobing() || (fxActive.size && !reduceMotion))) { scene3d.render(now); dirty = false; }
     if (uiDirty) { renderUI(); uiDirty = false; }
     requestAnimationFrame(loop);
   }
