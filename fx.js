@@ -23,7 +23,7 @@
     ['truss:foh', 'FOH truss'], ['truss:e1', '1st electric'], ['truss:e2', '2nd electric'],
     ['truss:e3', '3rd electric'], ['truss:e4', '4th electric'], ['truss:e5', '5th electric'],
     ['truss:e6', '6th electric'], ['truss:e7', '7th electric'], ['truss:e8', '8th electric'],
-    ['truss:aud', 'Audience truss'], ['truss:floor', 'Upstage floor']
+    ['truss:aud', 'Audience truss'], ['truss:rail', 'Balcony rail'], ['truss:bbL', 'Box boom SR'], ['truss:bbR', 'Box boom SL'], ['truss:sbL', 'Side boom SR'], ['truss:sbR', 'Side boom SL'], ['truss:floor', 'Upstage floor']
   ];
   const DEFAULTS = [
     { id: 'fx-chase', name: 'Dimmer chase', kind: 'dimmer', form: 'square', target: 'type:par', speed: 1, size: 100, spread: 360, dir: 'ltr', a: '#ffffff', b: '#2b5cff' },

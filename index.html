@@ -758,7 +758,13 @@ function kldTrack(name) {
   // ================= Rig =================
   const TRUSS = {
     foh: { name: 'FOH truss', y: 9.2, z: 12.5, min: -7.8, max: 7.8, base: 100 },
-    ...(CHURCH ? { aud: { name: 'Audience truss', y: 10.2, z: 8.6, min: -9, max: 9, base: 150 } } : {}),
+    ...(CHURCH ? { aud: { name: 'Audience truss', y: 10.2, z: 8.6, min: -9, max: 9, base: 150 } } : {
+      rail: { name: 'Balcony rail', y: 4.4, z: 18.6, min: -8.5, max: 8.5, base: 120 },
+      bbL: { name: 'Box boom SR', y: 6.4, z: 9.5, min: -12.6, max: -11, base: 130 },
+      bbR: { name: 'Box boom SL', y: 6.4, z: 9.5, min: 11, max: 12.6, base: 140 },
+      sbL: { name: 'Side boom SR', y: 1.5, z: -1.2, min: -8.8, max: -8.0, base: 650 },
+      sbR: { name: 'Side boom SL', y: 1.5, z: -1.2, min: 8.0, max: 8.8, base: 660 }
+    }),
     e1: { name: '1st electric', y: 8.8, z: 3.3, min: -8.2, max: 8.2, base: 200, elec: true, fly: 0 },
     e2: { name: '2nd electric', y: 8.8, z: 2.05, min: -8.2, max: 8.2, base: 250, elec: true, fly: 0 },
     e3: { name: '3rd electric', y: 8.8, z: 0.8, min: -8.2, max: 8.2, base: 300, elec: true, fly: 0 },
@@ -801,6 +807,15 @@ function kldTrack(name) {
   [-6, -2, 2, 6].forEach((x, i) => FIX.push(mk(451 + i, 'laser', 'e6', x, true)));
   [-7, -4, 4, 7].forEach((x, i) => FIX.push(mk(455 + i, 'beam', 'e6', x, true)));
   X6.forEach((x, i) => FIX.push(mk(551 + i, 'blinder', 'e8', x, true)));
+  if (!CHURCH) {
+    // Extra theater rig: balcony rail front light, box booms, Fresnel top light and low side light for dance.
+    [-6.6, -3.9, -1.3, 1.3, 3.9, 6.6].forEach((x, i) => FIX.push(mk(121 + i, 'profile', 'rail', x)));
+    [-12.4, -11.8, -11.2].forEach((x, i) => FIX.push(mk(131 + i, 'profile', 'bbL', x)));
+    [11.2, 11.8, 12.4].forEach((x, i) => FIX.push(mk(141 + i, 'profile', 'bbR', x)));
+    [-5.4, -2.7, 2.7, 5.4].forEach((x, i) => FIX.push(mk(211 + i, 'fresnel', 'e1', x)));
+    [-8.7, -8.1].forEach((x, i) => FIX.push(mk(651 + i, 'fresnel', 'sbL', x)));
+    [8.1, 8.7].forEach((x, i) => FIX.push(mk(661 + i, 'fresnel', 'sbR', x)));
+  }
   if (CHURCH) {
     // Extra church rig: front key light for the platform and the IMAG camera, a congregation wash, and floor beams behind the band.
     [-5.4, -2.7, 2.7, 5.4].forEach((x, i) => FIX.push(mk(107 + i, 'profile', 'foh', x)));
@@ -993,7 +1008,7 @@ function kldTrack(name) {
     if (f.type === 'blinder') Object.assign(d, kcol(3000));
     return d;
   }
-  const role = f => FLAT(f.type) ? f.type : f.rave ? 'rave-' + f.type : f.truss === 'aud' ? 'aud' : (f.type === 'beam' && TRUSS[f.truss].floor) ? 'floorbeam' : (f.type === 'laser' || f.type === 'strobe') ? f.type : (TRUSS[f.truss].floor || f.truss === 'e7') ? 'floor' : f.type;
+  const role = f => FLAT(f.type) ? f.type : f.rave ? 'rave-' + f.type : f.truss === 'aud' ? 'aud' : (f.truss === 'sbL' || f.truss === 'sbR') ? 'side' : (f.type === 'beam' && TRUSS[f.truss].floor) ? 'floorbeam' : (f.type === 'laser' || f.type === 'strobe') ? f.type : (TRUSS[f.truss].floor || f.truss === 'e7') ? 'floor' : f.type;
   function resolveAt(f, at, act) {
     if (typeof at === 'function') at = at(f);
     if (at === 'actors') return act ? [act[f.n % 3][0], 1.5, act[f.n % 3][1]] : liveActor(f.n);
@@ -1069,6 +1084,13 @@ function kldTrack(name) {
   const FLOORBEAM = { Midday: { dim: 100, gel: 'N/C', at: 'up' }, Dawn: { dim: 50, gel: 'L147', at: 'up' }, Dream: { dim: 60, gel: 'L170', at: f => [f.x0, 12, -6.5] },
     Rave: f => ({ dim: 100, gel: f.n % 2 ? 'L115' : 'L128', at: 'up' }), Storm: { dim: 100, gel: 'L201', at: 'up' }, Lightning: { dim: 100, gel: 'N/C', at: 'up' }, Concert: { dim: 100, at: 'up' } };
   LOOKS.forEach(L => { L[2].aud = AUD[L[0]] || { at: 'crowd' }; L[2].floorbeam = FLOORBEAM[L[0]] || { at: 'up' }; });
+  // Theater: low side light from the booms (dance-style sculpting) and a warm Fresnel top light from the 1st electric.
+  const SIDE = { Dawn: { dim: 40, gel: 'L147', at: 'actors' }, Sunset: { dim: 55, gel: 'L147', at: 'actors' }, Dusk: { dim: 50, gel: 'L170', at: 'actors' }, Moonlight: { dim: 45, gel: 'L201', at: 'actors' },
+    Storm: { dim: 70, gel: 'L201', zoom: 30, at: 'actors' }, Dream: { dim: 65, gel: 'L170', at: 'actors' }, Fireside: { dim: 45, gel: 'L106', at: 'actors' },
+    Rave: f => ({ dim: 90, gel: f.n % 2 ? 'L128' : 'L115', at: 'actors' }), 'Curtain call': { dim: 60, k: 3200, at: 'actors' } };
+  const FRESNEL = { Morning: { dim: 45, k: 3800, at: 'fan' }, Midday: { dim: 70, k: 4300, at: 'fan' }, Sunset: { dim: 35, gel: 'L204', at: 'fan' }, Fireside: { dim: 30, gel: 'L204', at: 'cs' },
+    'After the storm': { dim: 35, gel: 'L201', at: 'fan' }, 'Curtain call': { dim: 80, k: 3200, at: 'fan' }, Preset: { dim: 15, gel: 'R80', at: 'fan' } };
+  LOOKS.forEach(L => { L[2].side = SIDE[L[0]] || { at: 'actors' }; L[2].fresnel = FRESNEL[L[0]] || { at: 'fan' }; });
   let cues = LOOKS.map(([name, fadeT, spec], i) => {
     const act = ACT[name] || ACT.Preset;
     return { num: i + 1, name, fade: fadeT, state: look(spec, act), cyc: !CYC_OUT.has(name), curtain: true, bars: snapBars(), layout: layoutFor(act, name) };
@@ -1330,7 +1352,7 @@ function kldTrack(name) {
   const inProg = (id, a) => !!(programmer[id] && a in programmer[id]);
   function outDim(f, over) {
     const d = over != null ? over : inProg(f.id, 'dim') ? programmer[f.id].dim : pb[f.id].dim * masters.seq / 100;
-    const gm = f.truss === 'foh' || f.truss === 'aud' ? masters.foh : (TRUSS[f.truss] && TRUSS[f.truss].elec) ? masters.over : masters.floor;
+    const gm = ['foh', 'aud', 'rail', 'bbL', 'bbR'].includes(f.truss) ? masters.foh : (TRUSS[f.truss] && TRUSS[f.truss].elec) ? masters.over : masters.floor;
     return d * gm / 100 * masters.gm / 100;
   }
 
@@ -2417,9 +2439,9 @@ function kldTrack(name) {
         const len = T.max - T.min + 1.2;
         [-0.1, 0.1].forEach(dz => {
           const p = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, len, 8), mat);
-          p.rotation.z = Math.PI / 2; p.position.set(0, T.y + 0.03, T.z + dz); g.add(p);
+          p.rotation.z = Math.PI / 2; p.position.set((T.min + T.max) / 2, T.y + 0.03, T.z + dz); g.add(p);
         });
-        [-1, 1].forEach(s => { const line = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 3, 4), pipeMat); line.position.set(s * (T.max - 0.5), T.y + 1.53, T.z); g.add(line); });
+        [-1, 1].forEach(s => { const line = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 3, 4), pipeMat); line.position.set(s < 0 ? T.min + 0.1 : T.max - 0.1, T.y + 1.53, T.z); g.add(line); });
       }
       scene.add(g);
       const el = document.createElement('div'); el.className = 'bar-label'; el.textContent = T.name;
