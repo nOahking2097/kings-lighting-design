@@ -143,6 +143,15 @@ a { color: inherit; }
 .scr-fields label[hidden] { display: none; }
 .console .scr-fields input, .console .scr-fields textarea, .console .scr-fields select { font: 12.5px var(--f-mono); color: var(--stage-fg); background: #07080B; border: 1px solid var(--c-edge); border-radius: 3px; padding: 5px 6px; min-width: 0; width: 100%; color-scheme: dark; text-transform: none; letter-spacing: 0; resize: vertical; }
 @media (max-width: 760px) { .scr-edit { grid-template-columns: 1fr; } .scr-fields { grid-template-columns: 1fr 1fr; } }
+.embed-link { display: none; }
+.embed .top, .embed .hero-copy, .embed section.band, .embed footer, .embed .c-help, .embed .pip, .embed .auth, .embed .admin-panel, .embed .site-banner { display: none !important; }
+.embed .viewport { min-height: clamp(420px, 78vh, 900px); }
+.embed body, .embed .stage { background: #0A0C10; }
+.embed .stage { padding-bottom: 0; }
+.embed .stage > .wrap { max-width: none; padding-left: 0; padding-right: 0; }
+.embed .console { border-radius: 0; border-left: 0; border-right: 0; }
+.embed .embed-link { display: block; font: 12px var(--f-mono); color: var(--stage-muted); text-decoration: none; padding: 8px 12px; background: #07080B; border-bottom: 1px solid var(--stage-line); }
+.embed .embed-link:hover { color: var(--stage-fg); }
 .pip { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 24px)); z-index: 40; background: #050608; border: 1px solid #2E3340; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); }
 .pip-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; background: #0D1016; border-bottom: 1px solid #242833; }
 .pip-cue { font: 12px var(--f-mono); color: #E9EBEF; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -157,7 +166,7 @@ a { color: inherit; }
 .vp-play .go { background: var(--go); border-color: var(--go-edge); color: #FFFFFF; }
 .auth { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--stage-line); background: #07080B; }
 .auth .patch-h { margin-right: 4px; }
-.auth input { font: 13px var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; min-width: 0; flex: 1 1 180px; max-width: 260px; color-scheme: dark; }
+.console .auth input { font: 13px var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; min-width: 0; flex: 1 1 180px; max-width: 260px; color-scheme: dark; }
 .auth .msg { font: 12px var(--f-mono); color: var(--stage-muted); }
 .auth .msg.err { color: var(--err); }
 .console.locked .edit, .console.locked .edit-tool { opacity: .35; pointer-events: none; }
@@ -353,6 +362,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <body>
 
 
+<script>/* Embed mode (?embed=1): only the 3D stage and console, for showing inside another website. */
+if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) document.documentElement.classList.add('embed');</script>
 <div class="site-banner" id="site-banner" role="status" hidden></div>
 <header class="top">
   <div class="wrap">
@@ -376,6 +387,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <p data-edit="hero-text">We model your stage, set and lighting rig in 3D and program the show offline. You arrive at tech with a cue stack that already works, and your stage time goes into refining it.</p>
       </div>
 
+      <a class="embed-link" href="./" target="_blank" rel="noopener">Kings Lighting Design · open the full site ↗</a>
       <div class="console locked" id="console">
         <form class="auth" id="auth" autocomplete="on" novalidate>
           <span class="patch-h" id="auth-h">Viewing only</span>
@@ -3377,6 +3389,7 @@ function kldTrack(name) {
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+  if (document.documentElement.classList.contains('embed')) setTimeout(() => { let h = 'unknown site'; try { if (document.referrer) h = new URL(document.referrer).hostname; } catch (e) {} kldTrack('embed/' + h); }, 3000);
 
   // ---------- Production thumbnails ----------
   function glow(ctx, x, y, r, rgb, a) {
