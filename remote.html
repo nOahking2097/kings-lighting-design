@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0C10">
+<title>Kings Lighting Remote</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root { --bg: #0A0C10; --panel: #151922; --edge: #2A303C; --fg: #E9EBEF; --muted: #8E95A3; --go: #2FBF71; --go-ink: #04140B; --warn: #F3D9A8; --acc: #F0A24A; color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); gap: 12px; user-select: none; -webkit-user-select: none; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+header b { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+#conn { font: 12px ui-monospace, monospace; color: var(--muted); }
+#conn.ok { color: var(--go); }
+#cue { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 12px 14px; font: 15px ui-monospace, monospace; min-height: 48px; }
+.grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 2.2fr 1fr 1fr 1fr; gap: 10px; }
+button { font: 600 20px system-ui, sans-serif; color: var(--fg); background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; touch-action: manipulation; }
+button:active, button.hit { filter: brightness(1.5); transform: scale(.98); }
+#go { grid-column: 1 / -1; background: var(--go); color: var(--go-ink); border-color: var(--go); font-size: 44px; letter-spacing: .08em; }
+#blind { grid-column: 1 / -1; }
+#blind.on { background: var(--warn); color: #17110A; }
+#msg { color: var(--muted); font-size: 13px; text-align: center; min-height: 18px; }
+.none { display: grid; place-content: center; text-align: center; flex: 1; gap: 10px; color: var(--muted); padding: 20px; }
+</style>
+</head>
+<body>
+<header><b>Kings Lighting Remote</b><span id="conn">connecting…</span></header>
+<div id="cue" aria-live="polite">Waiting for the console…</div>
+<div class="grid" id="grid">
+  <button type="button" id="go" data-c="go">GO</button>
+  <button type="button" data-c="back">Back</button>
+  <button type="button" data-c="confetti">Confetti</button>
+  <button type="button" data-c="prev">◂ Slide</button>
+  <button type="button" data-c="next">Slide ▸</button>
+  <button type="button" id="blind">Blinder (hold)</button>
+</div>
+<div id="msg"></div>
+<script>
+(function () {
+  var topic = (location.hash || '').slice(1).replace(/[^A-Za-z0-9_-]/g, '');
+  var $ = function (id) { return document.getElementById(id); };
+  if (!topic) {
+    document.body.innerHTML = '<div class="none"><b style="color:#E9EBEF;font-size:18px">No remote code</b><span>Open this page from the QR code in the console: Admin tools, Controllers, Turn on the phone remote.</span></div>';
+    return;
+  }
+  var base = 'https://ntfy.sh/' + topic;
+  function send(c, el) {
+    if (el) { el.classList.add('hit'); setTimeout(function () { el.classList.remove('hit'); }, 150); }
+    if (navigator.vibrate) navigator.vibrate(15);
+    fetch(base, { method: 'POST', body: c }).then(function (r) { $('msg').textContent = r.ok ? '' : 'Not sent. Check your connection.'; }).catch(function () { $('msg').textContent = 'Not sent. Check your connection.'; });
+  }
+  document.querySelectorAll('[data-c]').forEach(function (b) { b.addEventListener('click', function () { send(b.dataset.c, b); }); });
+  var bl = $('blind'), held = false;
+  function hold(on) { if (held === on) return; held = on; bl.classList.toggle('on', on); send(on ? 'blind-on' : 'blind-off'); }
+  bl.addEventListener('pointerdown', function (e) { e.preventDefault(); try { bl.setPointerCapture(e.pointerId); } catch (x) {} hold(true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { bl.addEventListener(ev, function () { hold(false); }); });
+  bl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // The console posts the current and next cue to <code>-cue.
+  var es;
+  function listen() {
+    try { es = new EventSource(base + '-cue/sse'); } catch (e) { $('conn').textContent = 'no connection'; return; }
+    es.onopen = function () { $('conn').textContent = 'connected'; $('conn').className = 'ok'; send('hello'); };
+    es.onerror = function () { $('conn').textContent = 'reconnecting…'; $('conn').className = ''; };
+    es.onmessage = function (ev) { try { var d = JSON.parse(ev.data); if (!d.event || d.event === 'message') $('cue').textContent = d.message; } catch (e) {} };
+  }
+  listen();
+  var lock = null;
+  function wake() { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {}); }
+  document.addEventListener('visibilitychange', wake); wake();
+})();
+</script>
+</body>
+</html>

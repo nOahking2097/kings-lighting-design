@@ -125,6 +125,69 @@ a { color: inherit; }
 .ap-sec input[type="number"] { width: 64px; }
 .ap-note { flex-basis: 100%; color: var(--stage-muted); font: 12.5px/1.5 var(--f-body); }
 .ap-note code { font-family: var(--f-mono); color: var(--stage-fg); }
+/* 2.0 admin workspace */
+.ap-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--c-edge); margin: -2px -2px 2px; padding-bottom: 6px; }
+.ap-tabs button { flex: none; font: 500 12px var(--f-mono); color: var(--stage-muted); background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 6px 10px; cursor: pointer; }
+.ap-tabs button:hover { color: var(--stage-fg); }
+.ap-tabs button[aria-selected="true"] { color: var(--stage-fg); background: var(--c-panel); border-color: var(--c-edge); }
+.ap-tabs button .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sel); margin-left: 6px; vertical-align: middle; }
+.ap-pane { display: grid; gap: 10px; }
+[hidden] { display: none !important; }
+.admin-panel textarea, .admin-panel input[type="email"], .admin-panel input[type="url"], .admin-panel .pf-item input, .admin-panel .pf-item textarea { font: 13px/1.45 var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; color-scheme: dark; width: 100%; min-height: 0; }
+.admin-panel textarea#plan-text { flex-basis: 100%; min-height: 180px; }
+.admin-panel input[type="email"] { width: auto; flex: 1 1 220px; }
+#mu-wave { width: 100%; height: 110px; background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; cursor: pointer; display: block; }
+.mu-marks, .midi-map, .rm-bars, .qt-rates { display: flex; flex-wrap: wrap; gap: 6px 10px; font: 12px var(--f-mono); color: var(--stage-fg); }
+.mu-marks span, .midi-map > div, .rm-bars label, .qt-rates label { display: inline-flex; gap: 6px; align-items: center; background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 4px 6px; }
+.mu-marks button, .midi-map button, .pf-item button { font: 11px var(--f-mono); color: var(--stage-fg); background: transparent; border: 1px solid var(--c-edge); border-radius: 3px; padding: 2px 6px; cursor: pointer; }
+.midi-map > div { min-width: 200px; justify-content: space-between; }
+.midi-map .learning { border-color: var(--sel); color: var(--sel); }
+.midi-map code { color: var(--stage-muted); }
+.rm-bars input, .qt-rates input { width: 64px; font: 12px var(--f-mono); color: var(--stage-fg); background: #0B0D12; border: 1px solid var(--c-edge); border-radius: 3px; padding: 3px 5px; color-scheme: dark; }
+.rem-box { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.rem-qr { background: #fff; padding: 8px; border-radius: 4px; line-height: 0; }
+.rem-box code { display: block; font: 12px var(--f-mono); color: var(--stage-fg); word-break: break-all; margin-top: 4px; }
+.pw-preview { max-width: 100%; max-height: 340px; background: #fff; border-radius: 3px; justify-self: start; }
+.pf-list { display: grid; gap: 8px; }
+.pf-item { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 4px; padding: 8px; }
+.pf-item textarea { grid-column: 1 / -1; min-height: 52px; }
+.pf-item .pf-act { grid-column: 1 / -1; display: flex; gap: 6px; }
+.train { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.lesson { background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 4px; padding: 10px 12px; display: grid; gap: 8px; align-content: start; }
+.lesson h4 { margin: 0; font: 600 14px var(--f-body); color: var(--stage-fg); display: flex; justify-content: space-between; gap: 8px; }
+.lesson h4 small { font: 11px var(--f-mono); color: var(--stage-muted); }
+.lesson ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font: 13px/1.45 var(--f-body); color: var(--stage-muted); }
+.lesson li.now { color: var(--stage-fg); }
+.lesson li.done { color: #7FD08A; }
+.lesson li.done::marker { content: '✓  '; }
+.lesson .hint { font: 12.5px/1.45 var(--f-body); color: var(--sel); }
+.lesson.active { border-color: var(--sel); }
+.whatsnew { color: var(--stage-fg); font: 14px/1.55 var(--f-body); max-width: 72ch; display: grid; gap: 8px; }
+.whatsnew h3 { margin: 0; font: 700 18px var(--f-body); }
+.whatsnew p { margin: 0; color: var(--stage-muted); }
+.whatsnew ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.ver { font: 11px var(--f-mono); color: var(--stage-muted); border: 1px solid var(--c-edge); border-radius: 3px; padding: 1px 6px; margin-left: 6px; }
+.train-banner { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 6; background: rgba(9, 11, 16, .92); border: 1px solid var(--sel); border-radius: 4px; padding: 8px 12px; font: 13px/1.45 var(--f-body); color: var(--stage-fg); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; pointer-events: auto; }
+.train-banner b { color: var(--sel); font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.train-banner button { margin-left: auto; font: 11px var(--f-mono); color: var(--stage-fg); background: transparent; border: 1px solid var(--c-edge); border-radius: 3px; padding: 3px 8px; cursor: pointer; }
+/* Visitor-facing: estimate and testimonials */
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }
+.quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--surface); padding: 24px; border-radius: 6px; }
+.quote-out { grid-column: 1 / -1; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+.quote-out .pkg { font: 500 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.quote-out .price { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.05; }
+.quote-out ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.quote-out small { color: var(--muted); font-size: 13px; }
+.proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px; }
+.testimonials blockquote { margin: 0; padding: 20px 22px; background: var(--surface); border-radius: 6px; border-left: 3px solid var(--accent); display: grid; gap: 10px; }
+.testimonials p { font-size: 16px; line-height: 1.55; }
+.testimonials cite { font: normal 12px var(--f-mono); color: var(--muted); letter-spacing: .04em; }
+.form-status { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.form-status.ok { color: #2E8B57; }
+.form-status.err { color: #C0392B; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 720px) { .quote, .quote-form { grid-template-columns: 1fr; gap: 16px; } }
 .screens { border-top: 1px solid var(--stage-line); padding: 10px 12px; display: grid; gap: 10px; }
 .scr-head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 .scr-live { font: 12px var(--f-mono); color: var(--stage-muted); margin-right: auto; }
@@ -374,6 +437,7 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
       <a href="#work">Productions</a>
       <a href="#process">Process</a>
       <a href="#deliverables">Paperwork</a>
+      <a href="#quote" hidden>Estimate</a>
       <a href="#brief">Book us</a>
     </nav>
   </div>
@@ -401,43 +465,181 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
           <span class="msg" id="a-msg" role="status">Visitors can watch and run cues. Sign in to edit the rig, cues and set.</span>
         </form>
         <div class="admin-panel" id="admin-panel" hidden>
-          <div class="ap-sec">
-            <b class="patch-h">Publish</b>
-            <button type="button" class="cbtn" id="ap-download">Download show file</button>
-            <label class="cbtn" for="ap-file" style="cursor:pointer">Load show file…</label><input type="file" id="ap-file" accept=".json,application/json" hidden>
-            <button type="button" class="cbtn" id="ap-copy">Copy show file</button>
-            <span class="ap-note">To put your show on the website, download the show file and upload it to your GitHub repository as <code>show.json</code> (Add file → Upload files → Commit). Every visitor then sees your cues, rig, set, effects and settings instead of the demo.</span>
+          <div class="ap-tabs" role="tablist" aria-label="Admin tools">
+            <button type="button" role="tab" data-tab="show">Show</button>
+            <button type="button" role="tab" data-tab="plan">Service plan</button>
+            <button type="button" role="tab" data-tab="music">Music</button>
+            <button type="button" role="tab" data-tab="hw">Controllers</button>
+            <button type="button" role="tab" data-tab="train">Training</button>
+            <button type="button" role="tab" data-tab="room">Room</button>
+            <button type="button" role="tab" data-tab="paper">Paperwork</button>
+            <button type="button" role="tab" data-tab="site">Website</button>
+            <button type="button" role="tab" data-tab="visitors">Visitors</button>
+            <button type="button" role="tab" data-tab="new">What's new</button>
           </div>
-          <div class="ap-sec">
-            <b class="patch-h">Banner</b>
-            <label class="sr-only" for="ap-banner">Banner text</label><input type="text" id="ap-banner" maxlength="140" placeholder="e.g. Now booking spring productions">
-            <button type="button" class="cbtn" id="ap-banner-set">Show banner</button>
-            <button type="button" class="cbtn warn" id="ap-banner-clear">Remove</button>
+
+          <div class="ap-pane" data-pane="show" role="tabpanel">
+            <div class="ap-sec">
+              <b class="patch-h">Publish</b>
+              <button type="button" class="cbtn" id="ap-download">Download show file</button>
+              <label class="cbtn" for="ap-file" style="cursor:pointer">Load show file…</label><input type="file" id="ap-file" accept=".json,application/json" hidden>
+              <button type="button" class="cbtn" id="ap-copy">Copy show file</button>
+              <span class="ap-note">To put your show on the website, download the show file and upload it to your GitHub repository as <code>show.json</code> (Add file → Upload files → Commit). Every visitor then sees your cues, rig, set, screens, effects and website settings instead of the demo.</span>
+            </div>
           </div>
-          <div class="ap-sec">
-            <b class="patch-h">Visitors</b>
-            <label><input type="checkbox" id="ap-cues"> can run cues</label>
-            <label><input type="checkbox" id="ap-confetti"> can fire confetti</label>
-            <label><input type="checkbox" id="ap-sound"> can turn on crowd sound</label>
-            <label><input type="checkbox" id="ap-auto"> auto-play the show, one cue every</label><input type="number" id="ap-sec" min="4" max="120" step="1"><span>s</span>
-            <label for="ap-start">Start visitors at cue</label><select id="ap-start"></select>
-            <label><input type="checkbox" id="ap-tags"> see light numbers on the stage</label>
+
+          <div class="ap-pane" data-pane="plan" role="tabpanel" hidden>
+            <div class="ap-sec">
+              <b class="patch-h">Service plan</b>
+              <span class="ap-note">Copy the order of service from Planning Center (open the plan, select the items or use Print) and paste it here, one item per line. Times like "10:05 AM" and lengths like "5 min" are ignored. Each item becomes a cue with a matching look, house level and screen: songs get a lyric slide, the message and response go to IMAG.</span>
+              <label class="sr-only" for="plan-text">Order of service</label>
+              <textarea id="plan-text" rows="9">10:00 AM  Walk-in
+10:25 AM  Countdown  5 min
+10:30 AM  Welcome
+Song: Opening song
+Song: Second song
+Prayer
+Announcements
+Offering
+Message
+Response
+Song: Closing song
+Benediction
+Walk-out</textarea>
+              <button type="button" class="cbtn go" id="plan-build">Build cues and slides</button>
+              <span class="ap-note" id="plan-out" style="flex-basis:auto">This replaces the cue list and the slide deck. Ctrl+Z undoes it.</span>
+            </div>
           </div>
-          <div class="ap-sec">
-            <b class="patch-h">Website</b>
-            <button type="button" class="cbtn" id="ap-edit" aria-pressed="false">Edit page text</button>
-            <button type="button" class="cbtn warn" id="ap-text-reset">Reset page text</button>
-            <span>Show sections:</span>
-            <label><input type="checkbox" data-sec="services"> Services</label>
-            <label><input type="checkbox" data-sec="work"> Productions</label>
-            <label><input type="checkbox" data-sec="process"> Process</label>
-            <label><input type="checkbox" data-sec="deliverables"> Paperwork</label>
-            <label><input type="checkbox" data-sec="brief"> Booking form</label>
+
+          <div class="ap-pane" data-pane="music" role="tabpanel" hidden>
+            <div class="ap-sec">
+              <b class="patch-h">Music</b>
+              <label class="cbtn" for="mu-file" style="cursor:pointer">Load a song…</label><input type="file" id="mu-file" accept="audio/*" hidden>
+              <span class="ap-note" id="mu-name" style="flex-basis:auto">No song loaded. Cue points are saved with the show; load the song file again each time.</span>
+            </div>
+            <canvas id="mu-wave" width="1200" height="110" aria-label="Waveform of the loaded song with cue points"></canvas>
+            <div class="ap-sec">
+              <button type="button" class="cbtn go" id="mu-play">Play</button>
+              <span class="mono" id="mu-time">0:00 / 0:00</span>
+              <label for="mu-cue">At this point, go to cue</label><select id="mu-cue"></select>
+              <button type="button" class="cbtn" id="mu-mark">Add cue point here</button>
+              <button type="button" class="cbtn warn" id="mu-clear">Clear cue points</button>
+            </div>
+            <div class="mu-marks" id="mu-marks"></div>
           </div>
-          <div class="ap-sec">
-            <b class="patch-h">Cues</b>
-            <button type="button" class="cbtn" id="ap-sheet">Copy cue sheet</button>
-            <span class="ap-note" style="flex-basis:auto">A plain-text list of every cue with its time, follow and note, to print or text to your volunteers.</span>
+
+          <div class="ap-pane" data-pane="hw" role="tabpanel" hidden>
+            <div class="ap-sec">
+              <b class="patch-h">MIDI controller</b>
+              <button type="button" class="cbtn" id="midi-connect">Connect a MIDI controller</button>
+              <button type="button" class="cbtn" id="midi-default">Use the default map</button>
+              <button type="button" class="cbtn warn" id="midi-clear">Clear all</button>
+              <span class="ap-note" id="midi-status">Plug in a USB fader board (Akai, Behringer, Korg and others) and use Chrome or Edge. Click Learn next to a control, then move a fader or press a button on your board.</span>
+            </div>
+            <div class="midi-map" id="midi-map"></div>
+            <div class="ap-sec">
+              <b class="patch-h">Phone remote</b>
+              <button type="button" class="cbtn" id="rem-on" aria-pressed="false">Turn on the phone remote</button>
+              <button type="button" class="cbtn warn" id="rem-new">New remote code</button>
+              <span class="ap-note" id="rem-info">Your phone becomes a Go, Back, Blinder and slide remote for this console. Taps travel through ntfy.sh, a free relay, using a private code only you have.</span>
+            </div>
+            <div class="rem-box" id="rem-box" hidden><div id="rem-qr" class="rem-qr"></div><div><span class="ap-note">Scan with your phone, or open:</span><code id="rem-link"></code></div></div>
+          </div>
+
+          <div class="ap-pane" data-pane="train" role="tabpanel" hidden>
+            <div class="ap-sec"><b class="patch-h">Training</b><span class="ap-note">Short hands-on lessons for volunteers. Each step ticks itself off when you do it on the console.</span></div>
+            <div class="train" id="train"></div>
+          </div>
+
+          <div class="ap-pane" data-pane="room" role="tabpanel" hidden>
+            <div class="ap-sec">
+              <b class="patch-h">Room</b>
+              <span class="ap-note">Match the 3D model to a real venue. Seating and stage size apply when you click Apply (the page reloads and keeps your show); bar heights change straight away.</span>
+              <label for="rm-rows">Seat rows</label><input type="number" id="rm-rows" min="4" max="24" step="1">
+              <label for="rm-width">Seating width</label><select id="rm-width"><option value="0.7">Narrow</option><option value="1">Standard</option><option value="1.25">Wide</option></select>
+              <label for="rm-stage">Stage width</label><select id="rm-stage"><option value="0.85">Smaller</option><option value="1">Standard</option><option value="1.2">Larger</option></select>
+              <button type="button" class="cbtn go" id="rm-apply">Apply and reload</button>
+            </div>
+            <div class="ap-sec"><b class="patch-h">Bar heights</b><div class="rm-bars" id="rm-bars"></div></div>
+          </div>
+
+          <div class="ap-pane" data-pane="paper" role="tabpanel" hidden>
+            <div class="ap-sec">
+              <b class="patch-h">Paperwork</b>
+              <button type="button" class="cbtn" id="pw-plot">Download light plot (SVG)</button>
+              <button type="button" class="cbtn" id="pw-csv">Download fixture list (CSV)</button>
+              <button type="button" class="cbtn" id="ap-sheet">Copy cue sheet</button>
+              <span class="ap-note">The plot is drawn from the rig in the console, with every light numbered, a legend and a title block. It opens in any browser and prints cleanly; the fixture list opens in Excel or Google Sheets.</span>
+            </div>
+            <img id="pw-preview" class="pw-preview" alt="Preview of the light plot">
+          </div>
+
+          <div class="ap-pane" data-pane="site" role="tabpanel" hidden>
+            <div class="ap-sec">
+              <b class="patch-h">Banner</b>
+              <label class="sr-only" for="ap-banner">Banner text</label><input type="text" id="ap-banner" maxlength="140" placeholder="e.g. Now booking spring productions">
+              <button type="button" class="cbtn" id="ap-banner-set">Show banner</button>
+              <button type="button" class="cbtn warn" id="ap-banner-clear">Remove</button>
+            </div>
+            <div class="ap-sec">
+              <b class="patch-h">Page</b>
+              <button type="button" class="cbtn" id="ap-edit" aria-pressed="false">Edit page text</button>
+              <button type="button" class="cbtn warn" id="ap-text-reset">Reset page text</button>
+              <span>Show sections:</span>
+              <label><input type="checkbox" data-sec="services"> Services</label>
+              <label><input type="checkbox" data-sec="work"> Productions</label>
+              <label><input type="checkbox" data-sec="process"> Process</label>
+              <label><input type="checkbox" data-sec="deliverables"> Paperwork</label>
+              <label><input type="checkbox" data-sec="brief"> Booking form</label>
+            </div>
+            <div class="ap-sec">
+              <b class="patch-h">Booking form</b>
+              <label><input type="radio" name="fm" value="copy" id="fm-copy"> Visitors copy their message</label>
+              <label><input type="radio" name="fm" value="email" id="fm-email"> Email enquiries to me at</label>
+              <label class="sr-only" for="fm-to">Email address for enquiries</label><input type="email" id="fm-to">
+              <span class="ap-note">Emails go through FormSubmit (free, no account). The very first enquiry sends you a one-time activation email; click its link once and every enquiry after that lands in your inbox.</span>
+            </div>
+            <div class="ap-sec">
+              <b class="patch-h">Estimate</b>
+              <label><input type="checkbox" id="qt-on"> Show the lighting estimate tool on the website</label>
+              <span class="ap-note">Prices used for estimates, in dollars per light (set your own; the starting numbers are placeholders):</span>
+              <div class="qt-rates" id="qt-rates"></div>
+            </div>
+            <div class="ap-sec"><b class="patch-h">Portfolio</b><span class="ap-note">Your own projects replace the sample productions on the website. For pictures, paste an image address (for example from your Wix media).</span></div>
+            <div class="pf-list" id="pf-list"></div>
+            <div class="ap-sec"><button type="button" class="cbtn" id="pf-add">Add project</button><button type="button" class="cbtn warn" id="pf-reset">Remove all and show the samples</button></div>
+            <div class="ap-sec"><b class="patch-h">Testimonials</b></div>
+            <div class="pf-list" id="tm-list"></div>
+            <div class="ap-sec"><button type="button" class="cbtn" id="tm-add">Add testimonial</button></div>
+          </div>
+
+          <div class="ap-pane" data-pane="visitors" role="tabpanel" hidden>
+            <div class="ap-sec">
+              <b class="patch-h">Visitors</b>
+              <label><input type="checkbox" id="ap-cues"> can run cues</label>
+              <label><input type="checkbox" id="ap-confetti"> can fire confetti</label>
+              <label><input type="checkbox" id="ap-sound"> can turn on crowd sound</label>
+              <label><input type="checkbox" id="ap-auto"> auto-play the show, one cue every</label><input type="number" id="ap-sec" min="4" max="120" step="1"><span>s</span>
+              <label for="ap-start">Start visitors at cue</label><select id="ap-start"></select>
+              <label><input type="checkbox" id="ap-tags"> see light numbers on the stage</label>
+            </div>
+          </div>
+
+          <div class="ap-pane" data-pane="new" role="tabpanel" hidden>
+            <div class="whatsnew">
+              <h3>Kings Lighting Console 2.0</h3>
+              <p>A big update to the console and the admin tools. Everything here is for admins only; visitors see the results.</p>
+              <ul>
+                <li><b>Service plan.</b> Paste a Planning Center order of service and get a full cue list and slide deck.</li>
+                <li><b>Music.</b> Load a song, drop cue points on the waveform, and the lights and screens follow the track.</li>
+                <li><b>Controllers.</b> Run the console from a USB MIDI fader board, or from your phone as a wireless Go button.</li>
+                <li><b>Training.</b> Step-by-step lessons for volunteers that tick off as they work the console.</li>
+                <li><b>Room.</b> Set seat rows, seating width, stage width and bar heights to match a real venue.</li>
+                <li><b>Paperwork.</b> Download a numbered light plot and a fixture list straight from the rig.</li>
+                <li><b>Website.</b> The booking form can email you, a new lighting estimate tool turns visitors into leads, and you can add your own portfolio and testimonials.</li>
+              </ul>
+              <button type="button" class="cbtn go" id="new-ok">Got it</button>
+            </div>
           </div>
         </div>
         <div class="c-top">
@@ -583,7 +785,7 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
             <div class="keypad" id="keypad"></div>
           </div>
         </div>
-        <p class="c-help"><b>Full screen</b> fills your screen with the stage (Esc to leave), with Go and Back in the corner. Editing is locked for visitors; sign in as admin to change the rig, cues and set. <b>Rave mode</b> moves every light over the crowd in time to a 128 BPM beat, pulsing on each beat and changing colour every bar (with Crowd sound on you hear the beat too) (the Rave cue turns it on), and <b>Crowd sound</b> plays a live crowd: murmuring when seated, roaring when cheering and clapping for applause. Aim and the Crowd position preset can now point lights into the audience. When you scroll away from the stage, it follows you in a small floating window with Go and Back. The <b>Audience</b> menu in the Set bar makes the crowd sit, cheer or applaud, and cues remember it. The <b>Venue</b> menu switches between the mega church (thrust stage, LED wall, side screens, worship band and choir, arena seating) and the theater. The <b>Fog</b> fader runs two fog machines whose fog takes the colour of the lights and makes beams show; <b>Confetti</b> fires the cannons, and a cue can fire them too. <b>View: Performer</b> puts you on stage looking out at the crowd. The audience sits in raked rows in front of the stage; the <b>House</b> fader sets the house lights, and each cue stores its house level (full for the Preset, out when the show starts). The <b>Screens</b> panel (church venue, admin) edits the slide deck for the side screens: titles, lyrics, backgrounds, a countdown timer, and an <b>IMAG camera</b> close-up of the worship leader; cues remember what is on the screens. In the church venue the cue list runs like a Sunday service (walk-in, songs by section, prayer, message, response, benediction, walk-out); each cue has a label, time, auto-follow and an operator note, and admins can change them in <b>Edit cue</b> or insert point cues like 4.5. Admins can undo with <b>Ctrl+Z</b> (redo with Ctrl+Shift+Z or Ctrl+Y), and the <b>admin tools</b> above the stage publish the show to the website, set a banner, and choose what visitors can do. Your cues, rig and set save in this browser automatically; <b>Reset show</b> brings back the demo. The lit cross is light <b>Cross</b> in the fixture sheet (and the Cross group): give it any colour or level from the colour presets, encoders or command line, and each cue keeps it. New light types in the Patch list: <b>Blinder</b> (a warm 4-lite audience light; hold <b>Blinder hit</b> to flash every blinder to full), <b>LED strobe</b> and <b>Laser</b> (a fan of beams; Zoom sets the fan width and Ballyhoo spins it). The <b>Shutter</b> encoder page sets a strobe rate on any light; for safety the preview flashes no more than 3 times a second, and not at all if your device is set to reduce motion. <b>Masking off</b> hides the border and the wall above the stage so you can see the bars, and <b>Fly bar in / out</b> flies the electric picked in Position, lights and all. The Set list also has flying scenery: painted drops, a scrim, a border, a chandelier, a moon and a show sign. Move the view with <b>Orbit</b>, <b>Pan</b> (or right-drag / Shift-drag) and the mouse wheel; double-click resets it. Build a set with the <b>Set</b> bar: add scenery, furniture and actors, use the <b>Set</b> tool to drag them around, <b>Rotate 45°</b> to turn them and <b>Fly in / out</b> to fly scenery above the stage. <b>Curtain</b> opens and closes the main curtain. Each stored cue remembers where the set and actors stand, which pieces are flown, the cyc and the curtain, so the stage changes between scenes. Use <b>Add bar</b> and <b>Remove bar</b> to hang or strike electrics, and <b>Cyc in / out</b> to fly the cyclorama. Use <b>Patch</b> to add lights from the type list (moving spots, washes and beams, profiles, Fresnels and LED PARs) to any truss, change the type of selected lights, or remove them. Select lights by clicking their tags on the stage, rows in the fixture sheet, or a group. Turn the encoders (drag up and down, scroll, or use arrow keys) to set dimmer, pan, tilt, zoom and color. Use <b>Aim</b> and click the stage to point the selected lights at that spot. Press <b>Store</b> to save the look as a new cue, then <b>Go</b> and <b>Back</b> to play the cue list. The command line accepts console syntax such as <kbd>Group 2 At 80</kbd>, <kbd>1 Thru 3 @ Full</kbd>, <kbd>Store Cue 6</kbd> and <kbd>Cue 3</kbd>.</p>
+        <p class="c-help"><b>Console 2.0</b> adds an admin workspace with tabs above the stage: <b>Service plan</b> turns a pasted Planning Center order of service into cues and slides, <b>Music</b> runs cues from points on a song's waveform, <b>Controllers</b> connects a USB MIDI fader board or your phone as a remote, <b>Training</b> walks volunteers through the console, <b>Room</b> sizes the seating, stage and bar heights, and <b>Paperwork</b> downloads a light plot and fixture list. <b>Full screen</b> fills your screen with the stage (Esc to leave), with Go and Back in the corner. Editing is locked for visitors; sign in as admin to change the rig, cues and set. <b>Rave mode</b> moves every light over the crowd in time to a 128 BPM beat, pulsing on each beat and changing colour every bar (with Crowd sound on you hear the beat too) (the Rave cue turns it on), and <b>Crowd sound</b> plays a live crowd: murmuring when seated, roaring when cheering and clapping for applause. Aim and the Crowd position preset can now point lights into the audience. When you scroll away from the stage, it follows you in a small floating window with Go and Back. The <b>Audience</b> menu in the Set bar makes the crowd sit, cheer or applaud, and cues remember it. The <b>Venue</b> menu switches between the mega church (thrust stage, LED wall, side screens, worship band and choir, arena seating) and the theater. The <b>Fog</b> fader runs two fog machines whose fog takes the colour of the lights and makes beams show; <b>Confetti</b> fires the cannons, and a cue can fire them too. <b>View: Performer</b> puts you on stage looking out at the crowd. The audience sits in raked rows in front of the stage; the <b>House</b> fader sets the house lights, and each cue stores its house level (full for the Preset, out when the show starts). The <b>Screens</b> panel (church venue, admin) edits the slide deck for the side screens: titles, lyrics, backgrounds, a countdown timer, and an <b>IMAG camera</b> close-up of the worship leader; cues remember what is on the screens. In the church venue the cue list runs like a Sunday service (walk-in, songs by section, prayer, message, response, benediction, walk-out); each cue has a label, time, auto-follow and an operator note, and admins can change them in <b>Edit cue</b> or insert point cues like 4.5. Admins can undo with <b>Ctrl+Z</b> (redo with Ctrl+Shift+Z or Ctrl+Y), and the <b>admin tools</b> above the stage publish the show to the website, set a banner, and choose what visitors can do. Your cues, rig and set save in this browser automatically; <b>Reset show</b> brings back the demo. The lit cross is light <b>Cross</b> in the fixture sheet (and the Cross group): give it any colour or level from the colour presets, encoders or command line, and each cue keeps it. New light types in the Patch list: <b>Blinder</b> (a warm 4-lite audience light; hold <b>Blinder hit</b> to flash every blinder to full), <b>LED strobe</b> and <b>Laser</b> (a fan of beams; Zoom sets the fan width and Ballyhoo spins it). The <b>Shutter</b> encoder page sets a strobe rate on any light; for safety the preview flashes no more than 3 times a second, and not at all if your device is set to reduce motion. <b>Masking off</b> hides the border and the wall above the stage so you can see the bars, and <b>Fly bar in / out</b> flies the electric picked in Position, lights and all. The Set list also has flying scenery: painted drops, a scrim, a border, a chandelier, a moon and a show sign. Move the view with <b>Orbit</b>, <b>Pan</b> (or right-drag / Shift-drag) and the mouse wheel; double-click resets it. Build a set with the <b>Set</b> bar: add scenery, furniture and actors, use the <b>Set</b> tool to drag them around, <b>Rotate 45°</b> to turn them and <b>Fly in / out</b> to fly scenery above the stage. <b>Curtain</b> opens and closes the main curtain. Each stored cue remembers where the set and actors stand, which pieces are flown, the cyc and the curtain, so the stage changes between scenes. Use <b>Add bar</b> and <b>Remove bar</b> to hang or strike electrics, and <b>Cyc in / out</b> to fly the cyclorama. Use <b>Patch</b> to add lights from the type list (moving spots, washes and beams, profiles, Fresnels and LED PARs) to any truss, change the type of selected lights, or remove them. Select lights by clicking their tags on the stage, rows in the fixture sheet, or a group. Turn the encoders (drag up and down, scroll, or use arrow keys) to set dimmer, pan, tilt, zoom and color. Use <b>Aim</b> and click the stage to point the selected lights at that spot. Press <b>Store</b> to save the look as a new cue, then <b>Go</b> and <b>Back</b> to play the cue list. The command line accepts console syntax such as <kbd>Group 2 At 80</kbd>, <kbd>1 Thru 3 @ Full</kbd>, <kbd>Store Cue 6</kbd> and <kbd>Cue 3</kbd>.</p>
       </div>
     </div>
   </div>
@@ -637,7 +839,7 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
         <h2 data-edit="x-recent-productions">Recent productions</h2>
         <p data-edit="x-three-shows-from-the-last-season-each-imag">Three shows from the last season. Each image is a frame from the previs model that the director signed off before tech.</p>
       </div>
-      <div class="projects">
+      <div class="projects" id="projects">
         <article class="proj">
           <div class="proj-img"><canvas data-scene="play" width="480" height="360" aria-label="Previs frame: a lone figure in a warm pool of light in front of a deep blue cyclorama"></canvas><span class="tag">PLAY</span></div>
           <h3 data-edit="x-the-salt-marsh">The Salt Marsh</h3>
@@ -660,6 +862,7 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
           <dl class="spec"><div><dt>Cues</dt><dd data-edit="x-96">96</dd></div><div><dt>Fixtures</dt><dd data-edit="x-64">64</dd></div><div><dt>Console</dt><dd data-edit="x-ion-xe">Ion Xe</dd></div></dl>
         </article>
       </div>
+      <div class="testimonials" id="testimonials" hidden></div>
     </div>
   </section>
 
@@ -702,6 +905,29 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
     </div>
   </section>
 
+  <section class="band" id="quote" hidden>
+    <div class="wrap quote">
+      <div class="brief-copy">
+        <h2>What would lighting your room cost?</h2>
+        <p>Answer three questions for a ballpark estimate. It is a starting point, not a quote: every room is different, and we confirm the numbers after a site visit.</p>
+      </div>
+      <form class="quote-form" id="quote-form" novalidate>
+        <div class="field"><label for="q-venue">Your venue</label>
+          <select id="q-venue"><option value="church">Church or worship space</option><option value="theater">Theater or school auditorium</option><option value="event">Event or concert venue</option></select></div>
+        <div class="field"><label for="q-size">Seats</label>
+          <select id="q-size"><option value="s">Under 200</option><option value="m" selected>200 to 600</option><option value="l">600 to 1,500</option><option value="xl">Over 1,500</option></select></div>
+        <div class="field full"><label for="q-goal">What you need</label>
+          <select id="q-goal"><option value="design">A lighting design and plot (we design, you buy and install)</option><option value="upgrade" selected>Upgrade: new fixtures, programming and training</option><option value="full">Full system: design, fixtures, console, install and training</option></select></div>
+        <div class="quote-out" id="quote-out" aria-live="polite"></div>
+        <div class="field"><label for="q-name">Name</label><input type="text" id="q-name" autocomplete="name"></div>
+        <div class="field"><label for="q-email">Email</label><input type="email" id="q-email" autocomplete="email"></div>
+        <input type="text" class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn">Send me this estimate</button>
+        <span class="form-status" id="quote-status" aria-live="polite"></span>
+      </form>
+    </div>
+  </section>
+
   <section class="band" id="brief">
     <div class="wrap brief">
       <div class="brief-copy">
@@ -714,16 +940,18 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
         </dl>
       </div>
       <form id="brief-form" novalidate>
-        <div class="field"><label for="f-name">Name</label><input type="text" id="f-name" value="Alex Morgan" autocomplete="name"></div>
-        <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" value="alex@example.com" autocomplete="email"></div>
+        <div class="field"><label for="f-name">Name</label><input type="text" id="f-name" placeholder="Alex Morgan" autocomplete="name"></div>
+        <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" placeholder="alex@example.com" autocomplete="email"></div>
         <div class="field"><label for="f-type">Production type</label>
           <select id="f-type"><option selected>Play</option><option>Musical</option><option>Opera</option><option>Dance</option><option>Concert</option><option>Touring production</option></select></div>
         <div class="field"><label for="f-area">Venue size</label>
           <select id="f-area"><option>Under 200 seats</option><option selected>200–600 seats</option><option>600–1,500 seats</option><option>Over 1,500 seats</option></select></div>
-        <div class="field full"><label for="f-tech">First tech date</label><input type="text" id="f-tech" value="March 2027"></div>
+        <div class="field full"><label for="f-tech">First tech date</label><input type="text" id="f-tech" placeholder="March 2027"></div>
         <div class="field full"><label for="f-notes">About the show</label>
-          <textarea id="f-notes">New two-act play on a single set: a lighthouse keeper's cottage. The director wants the weather outside to feel like a character, so the cyc and window light need a lot of range.</textarea></div>
-        <button type="submit" class="btn">Prepare my enquiry</button>
+          <textarea id="f-notes" placeholder="New two-act play on a single set: a lighthouse keeper's cottage. The director wants the weather outside to feel like a character."></textarea></div>
+        <input type="text" class="hp" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn" id="brief-send">Prepare my enquiry</button>
+        <span class="form-status" id="brief-status" aria-live="polite"></span>
         <div class="summary" id="summary" hidden>
           <pre id="summary-text"></pre>
           <div class="row"><button type="button" class="btn ghost" id="copy">Copy enquiry</button><span class="msg" id="copy-msg">Paste it into an email to the studio address.</span></div>
@@ -738,7 +966,7 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
   <div class="pip-stage" id="pip-stage"></div>
 </aside>
 <footer>
-  <div class="wrap"><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">Egg Harbor Township, New Jersey</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it.</span></div>
+  <div class="wrap"><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">Egg Harbor Township, New Jersey · Console 2.0</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it.</span></div>
 </footer>
 
 <script>
@@ -764,6 +992,7 @@ function kldTrack(name) {
 (function () {
   const $ = id => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  var V2 = null; // Console 2.0 tools, set up further down
   const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
   const clone = o => JSON.parse(JSON.stringify(o));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1213,8 +1442,18 @@ function kldTrack(name) {
   const SAVE_KEY = 'kld-previs-show-v2';
   // Only the admin's browser keeps a saved show; visitors always get the published show (show.json) or the demo.
   const ADMIN_LOCAL = (() => { try { return !!window.KLD_FX && localStorage.getItem('kld-admin-v1') === window.KLD_FX.ADMIN_HASH; } catch (e) { return false; } })();
-  const DEFAULT_SETTINGS = { banner: '', visitorCues: true, visitorConfetti: true, visitorSound: true, autoplay: false, autoplaySec: 12, startCue: 1, visitorTags: true, text: {}, hidden: [] };
+  const DEFAULT_SETTINGS = { banner: '', visitorCues: true, visitorConfetti: true, visitorSound: true, autoplay: false, autoplaySec: 12, startCue: 1, visitorTags: true, text: {}, hidden: [],
+    formMode: 'copy', formEmail: 'noahking110@gmail.com', quote: false, rates: { design: 45, upgrade: 160, full: 420, minimum: 1500 },
+    portfolio: [], testimonials: [], music: { name: '', marks: [] }, room: null };
   let SETTINGS = clone(DEFAULT_SETTINGS);
+  // Room size (seat rows, seating width, stage width). It is built into the 3D model when the page loads.
+  const ROOM_DEF = { rows: 12, width: 1, stage: 1 };
+  function roomCfg() {
+    let r = SETTINGS.room;
+    if (!r) { try { r = JSON.parse(sessionStorage.getItem('kld-room') || 'null'); } catch (e) { r = null; } }
+    r = Object.assign({}, ROOM_DEF, r || {});
+    return { rows: clamp(Math.round(+r.rows || 12), 4, 24), width: clamp(+r.width || 1, 0.6, 1.4), stage: clamp(+r.stage || 1, 0.8, 1.25) };
+  }
   const SECTIONS = ['services', 'work', 'process', 'deliverables', 'brief'];
   const ORIG_TEXT = {};
   document.querySelectorAll('[data-edit]').forEach(el => { ORIG_TEXT[el.dataset.edit] = el.innerHTML; });
@@ -1304,7 +1543,7 @@ function kldTrack(name) {
     restoring = true;
     try {
       Object.keys(TRUSS).forEach(k => { if (!d.truss[k]) { delete TRUSS[k]; if (scene3d) scene3d.removeBar(k); } });
-      Object.entries(d.truss).forEach(([k, T]) => { const had = !!TRUSS[k]; TRUSS[k] = clone(T); if (!had && scene3d) scene3d.addBar(k); });
+      Object.entries(d.truss).forEach(([k, T]) => { const had = TRUSS[k]; TRUSS[k] = clone(T); if (scene3d && (!had || had.y !== T.y)) { if (had) scene3d.removeBar(k); scene3d.addBar(k); } });
       const want = new Map(d.fix.map(x => [x.id, x]));
       FIX.slice().forEach(f => { const w = want.get(f.id); if (!w || w.type !== f.type || w.truss !== f.truss) { if (scene3d) scene3d.removeFixture(f.id); FIX = FIX.filter(x => x !== f); } });
       d.fix.forEach(x => { if (!FIX.some(f => f.id === x.id) && (FLAT(x.type) || (TYPES[x.type] && TRUSS[x.truss]))) { const f = mk(x.id, x.type, x.truss, x.x0, x.rave); FIX.push(f); if (scene3d) scene3d.addFixture(f); } });
@@ -1986,7 +2225,7 @@ function kldTrack(name) {
 
   // ================= 3D stage =================
   const vp = $('viewport');
-  let scene3d = null, toolMode = 'move';
+  let scene3d = null, toolMode = 'move', BUILT_ROOM = '';
 
   function build3D() {
     if (!window.THREE) throw new Error('three missing');
@@ -2005,10 +2244,12 @@ function kldTrack(name) {
 
     const deck = new THREE.Mesh(new THREE.BoxGeometry(20, 0.2, 13), new THREE.MeshStandardMaterial({ color: 0x1c1b1a, roughness: 0.7 }));
     deck.position.set(0, -0.1, -1.5); deck.receiveShadow = true; scene.add(deck);
+    const RM = roomCfg(); BUILT_ROOM = JSON.stringify(RM);
+    deck.scale.x = RM.stage;
     const house = new THREE.Mesh(new THREE.PlaneGeometry(30, 24), new THREE.MeshStandardMaterial({ color: 0x08080a, roughness: 1 }));
     house.rotation.x = -Math.PI / 2; house.position.set(0, -1.1, 17); scene.add(house);
     const apronFace = new THREE.Mesh(new THREE.PlaneGeometry(20, 1), new THREE.MeshStandardMaterial({ color: 0x0c0c0d, roughness: 1 }));
-    apronFace.position.set(0, -0.6, 5.0); scene.add(apronFace);
+    apronFace.position.set(0, -0.6, 5.0); apronFace.scale.x = RM.stage; scene.add(apronFace);
 
     const cycCanvas = document.createElement('canvas'); cycCanvas.width = 4; cycCanvas.height = 256;
     const cc = cycCanvas.getContext('2d');
@@ -2267,20 +2508,21 @@ function kldTrack(name) {
     if (CHURCH) {
       // Arena seating: curved rows facing the thrust
       const cx = 0, cz = -1;
-      for (let row = 0; row < 12; row++) {
-        const R = 13.5 + row * 1.05, y = -1.1 + row * 0.22, n = Math.floor(R * 1.7 / 0.62);
+      for (let row = 0; row < RM.rows; row++) {
+        const span = 1.7 * RM.width, R = 13.5 + row * 1.05, y = -1.1 + row * 0.22, n = Math.floor(R * span / 0.62);
         for (let i = 0; i <= n; i++) {
-          const a = -0.85 + 1.7 * i / n;
+          const a = -span / 2 + span * i / n;
           if (Math.abs(a) < 0.04 || Math.abs(Math.abs(a) - 0.45) < 0.035) continue; // aisles
           const x = cx + R * Math.sin(a), z = cz + R * Math.cos(a);
           seatSpots.push([x, y, z, Math.atan2(x - cx, z - cz)]);
         }
       }
     } else {
-      for (let row = 0; row < 12; row++) {
+      const half = Math.round(8.4 * RM.width / 0.6) * 0.6, aisle = Math.round(4.8 * RM.width / 0.6) * 0.6;
+      for (let row = 0; row < RM.rows; row++) {
         const z = 7 + row * 1.0, y = -1.1 + row * 0.24;
-        for (let x = -8.4; x <= 8.41; x += 0.6) {
-          if (Math.abs(x) < 0.5 || Math.abs(Math.abs(x) - 4.8) < 0.3) continue; // aisles
+        for (let x = -half; x <= half + 0.01; x += 0.6) {
+          if (Math.abs(x) < 0.5 || Math.abs(Math.abs(x) - aisle) < 0.3) continue; // aisles
           seatSpots.push([x, y, z, 0]);
         }
       }
@@ -2534,9 +2776,9 @@ function kldTrack(name) {
       const dark = new THREE.MeshStandardMaterial({ color: 0x101114, roughness: 0.95 });
       // Thrust: a half-round platform that pushes the stage out into the room
       const thrust = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.5, 1.1, 48, 1, false, -Math.PI / 2, Math.PI), deck.material);
-      thrust.position.set(0, -0.55, 5); thrust.receiveShadow = true; scene.add(thrust);
+      thrust.position.set(0, -0.55, 5); thrust.scale.set(RM.stage, 1, RM.stage); thrust.receiveShadow = true; scene.add(thrust);
       const lip = new THREE.Mesh(new THREE.CylinderGeometry(6.52, 6.52, 0.05, 48, 1, true, -Math.PI / 2, Math.PI), new THREE.MeshBasicMaterial({ color: 0x3a6bd8 }));
-      lip.position.set(0, -0.06, 5); scene.add(lip);
+      lip.position.set(0, -0.06, 5); lip.scale.set(RM.stage, 1, RM.stage); scene.add(lip);
       // LED wall: the cyc becomes a pixel wall, coloured by the cyc light
       const led = document.createElement('canvas'); led.width = 512; led.height = 256; const lc = led.getContext('2d');
       const lg = lc.createLinearGradient(0, 0, 0, 256); lg.addColorStop(0, '#2a2a2a'); lg.addColorStop(0.6, '#9a9a9a'); lg.addColorStop(1, '#ffffff');
@@ -3091,7 +3333,9 @@ function kldTrack(name) {
     $('tool-confetti').hidden = !isAdmin && !SETTINGS.visitorConfetti;
     $('tool-sound').hidden = !isAdmin && !SETTINGS.visitorSound;
     ['b-go', 'b-back', 'fs-go', 'fs-back', 'pip-go', 'pip-back'].forEach(id => { const b = $(id); if (b) b.disabled = !canRun(); });
+    if (V2) V2.site();
     if (!isAdmin) return;
+    if (V2) V2.admin();
     if (document.activeElement !== $('ap-banner')) $('ap-banner').value = SETTINGS.banner || '';
     $('ap-cues').checked = !!SETTINGS.visitorCues; $('ap-confetti').checked = !!SETTINGS.visitorConfetti; $('ap-sound').checked = !!SETTINGS.visitorSound;
     $('ap-auto').checked = !!SETTINGS.autoplay; $('ap-sec').value = SETTINGS.autoplaySec; $('ap-tags').checked = SETTINGS.visitorTags !== false;
@@ -3198,6 +3442,610 @@ function kldTrack(name) {
     rd.readAsText(file);
   });
 
+  // ================= Kings Lighting Console 2.0: admin workspace =================
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const mmss = t => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+  const setS = (k, v) => { SETTINGS = Object.assign({}, SETTINGS, { [k]: v }); };
+
+  // ---- Tabs ----
+  const tabBtns = [...document.querySelectorAll('.ap-tabs [data-tab]')];
+  const paneHooks = {};
+  function openTab(name) {
+    tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+    document.querySelectorAll('.ap-pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
+    lsSet('kld-ap-tab', name);
+    if (paneHooks[name]) paneHooks[name]();
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+  const seenV2 = lsGet('kld-seen-v2', false);
+  if (!seenV2) { const nb = tabBtns.find(b => b.dataset.tab === 'new'); if (nb) nb.insertAdjacentHTML('beforeend', '<span class="dot" aria-label="new"></span>'); }
+  $('new-ok').addEventListener('click', () => { lsSet('kld-seen-v2', true); const d = document.querySelector('.ap-tabs .dot'); if (d) d.remove(); openTab('show'); });
+
+  // ---- 1. Service plan import (paste from Planning Center) ----
+  const PLAN_RULES = [
+    [/walk.?in|pre.?service|doors|pre.?show|house open/i, { kind: 'walkin', look: 'Preset', house: 100, fade: 0, sec: 'Pre-service', slide: ['WELCOME', 'The service starts soon', 'night'], note: 'House full, walk-in music' }],
+    [/count.?down|timer/i, { kind: 'countdown', look: 'Dusk', house: 60, fade: 3, sec: 'Pre-service', note: 'GO when the countdown starts' }],
+    [/welcome|greeting|call to worship|host|opening/i, { kind: 'welcome', look: 'Morning', house: 25, fade: 3, sec: 'Opening', slide: ['WELCOME HOME', 'We are glad you are here', 'night'] }],
+    [/pray/i, { kind: 'prayer', look: 'Moonlight', house: 10, fade: 4, sec: 'Prayer', slide: ['LET US PRAY', '', 'deep', 'warm'] }],
+    [/announce|news|update|this week/i, { kind: 'announce', look: 'Morning', house: 35, fade: 3, sec: 'Announcements', slide: ['THIS WEEK', '', 'teal'] }],
+    [/offer|giving|tithe|generosity/i, { kind: 'offering', look: 'Fireside', house: 25, fade: 4, sec: 'Offering', slide: ['GIVE', 'Thank you for your generosity', 'gold'] }],
+    [/video|bumper|film|clip|testimony video/i, { kind: 'video', look: 'Dusk', house: 10, fade: 2, sec: 'Video', slide: [null, '', 'black'], note: 'Roll video' }],
+    [/message|sermon|teaching|preach|homily|word/i, { kind: 'message', look: 'Solo', house: 20, fade: 3, sec: 'Message', imag: true, note: 'Pastor special. House at 20% so people can read' }],
+    [/response|altar|invitation|ministry time/i, { kind: 'response', look: 'Dusk', house: 10, fade: 6, sec: 'Response', imag: true, note: 'Slow fade, no sudden changes' }],
+    [/communion|lord.?s supper|eucharist/i, { kind: 'communion', look: 'Fireside', house: 20, fade: 4, sec: 'Communion', slide: ['COMMUNION', '', 'deep', 'warm'] }],
+    [/baptism|dedication/i, { kind: 'baptism', look: 'Solo', house: 25, fade: 3, sec: 'Baptism', imag: true }],
+    [/benediction|blessing|send.?off|closing prayer/i, { kind: 'bless', look: 'Curtain call', house: 40, fade: 3, sec: 'Closing', imag: true, crowd: 'applause' }],
+    [/walk.?out|post.?service|outro|dismiss|exit/i, { kind: 'walkout', look: 'Preset', house: 100, fade: 4, sec: 'Post-service', slide: ['THANKS FOR COMING', 'See you next week', 'night'], note: 'House to full, outro music' }]
+  ];
+  const SONG_LOOKS = ['Dawn', 'Sunset', 'Midday', 'Dream'], SONG_BG = ['dawn', 'violet', 'deep', 'gold', 'teal', 'forest'];
+  const FOG_FOR = { Rave: 100, Dream: 75, Storm: 40, Moonlight: 35, Lightning: 40 };
+  function parsePlan(txt) {
+    const out = [];
+    txt.split(/\r?\n/).forEach(raw => {
+      let line = raw.replace(/ /g, ' ').replace(/^\s*(?:[-*•·]|\d+[.)])\s+/, '').trim();
+      let mins = 0;
+      const dur = line.match(/(?:^|\s)(\d{1,3})\s*(?:min(?:ute)?s?|m)\b|(?:^|\s)(\d{1,2}):(\d{2})(?!\s*[ap]\.?m)/i);
+      line = line.replace(/^\d{1,2}:\d{2}\s*(?:[ap]\.?m\.?)?\s*/i, '');
+      const d2 = line.match(/\s(\d{1,3})\s*(?:min(?:ute)?s?|m)\b|\s(\d{1,2}):(\d{2})\s*$/i);
+      if (d2) mins = d2[1] ? +d2[1] : +d2[2] + (+d2[3] >= 30 ? 1 : 0); else if (dur && dur[1]) mins = +dur[1];
+      const parts = line.split(/\t+|\s{2,}/).map(x => x.trim()).filter(x => x && !/^(\d{1,2}:\d{2}\s*(?:[ap]\.?m\.?)?|\d{1,3}\s*(?:min(?:ute)?s?|m)|\(?\d{1,2}:\d{2}\)?)$/i.test(x));
+      let name = (parts[0] || '').replace(/\s*\(\s*\d{1,2}:\d{2}\s*\)\s*$/, '').replace(/\s+\d{1,3}\s*(?:min(?:ute)?s?|m)\s*$/i, '').trim();
+      if (!name || /^(order of service|item|items|title|length|time|service order|plan)$/i.test(name) || /^\d+$/.test(name)) return;
+      out.push({ name: name.slice(0, 60), mins });
+    });
+    return out;
+  }
+  function classify(item, songN) {
+    const songM = item.name.match(/^(?:song|worship|hymn|music|special music)\s*\d*\s*[:\-–—]\s*(.+)$/i);
+    if (!songM) for (const [re, r] of PLAN_RULES) if (re.test(item.name)) return Object.assign({ label: item.name }, r);
+    const title = (songM ? songM[1] : item.name).replace(/\s*[-–—]\s*key of .*$|\s*\((?:key )?[A-G][b#]?m?\)\s*$/i, '').trim();
+    const hype = /celebrat|praise|party|joy|shout|dance|anthem/i.test(title);
+    return { kind: 'song', label: title, song: title, look: hype ? 'Rave' : SONG_LOOKS[songN % SONG_LOOKS.length], house: 0, fade: hype ? 1 : 3, sec: title,
+      slide: [title.toUpperCase(), '', SONG_BG[songN % SONG_BG.length]], rave: hype, confetti: hype, crowd: hype ? 'cheer' : 'seated', note: hype ? 'Rave mode and confetti' : '' };
+  }
+  function lookState(name) {
+    const L = LOOKS.find(x => x[0] === name) || LOOKS[0];
+    return look(L[2], ACT[L[0]] || ACT.Preset);
+  }
+  $('plan-build').addEventListener('click', () => {
+    if (!isAdmin) return;
+    const items = parsePlan($('plan-text').value);
+    if (!items.length) { fb('Paste the order of service first, one item per line', true); return; }
+    if (items.length > 80) { fb('That plan has ' + items.length + ' items. Paste up to 80', true); return; }
+    remember('plan');
+    const stamp = Date.now().toString(36).slice(-4), deck = [], states = {};
+    let songN = 0;
+    const newCues = items.map((it, i) => {
+      const r = classify(it, songN); if (r.kind === 'song') songN++;
+      const st = states[r.look] || (states[r.look] = lookState(r.look));
+      let screen = { mode: 'black', id: null };
+      if (r.imag) screen = { mode: 'imag', id: null };
+      else if (r.kind === 'countdown') { const id = 'p' + i + '-' + stamp; deck.push({ id, title: 'SERVICE STARTS IN', body: '', bg: 'violet', color: 'white', layout: 'center', kind: 'countdown', minutes: clamp(it.mins || 5, 1, 60) }); screen = { mode: 'slide', id }; }
+      else if (r.slide) { const id = 'p' + i + '-' + stamp; deck.push({ id, title: r.slide[0] == null ? r.label.toUpperCase() : r.slide[0], body: r.slide[1] || '', bg: r.slide[2] || 'night', color: r.slide[3] || 'white', layout: 'center', kind: 'text' }); screen = { mode: 'slide', id }; }
+      return { num: i + 1, name: r.label.slice(0, 40), song: (r.kind === 'song' ? 'Song ' + songN + ': ' + r.song : r.sec).slice(0, 30), fade: r.fade, follow: 0,
+        note: [r.note, it.mins ? it.mins + ' min' : ''].filter(Boolean).join(' · ').slice(0, 90),
+        state: clone(st), cyc: r.look !== 'Rave', curtain: true, bars: snapBars(), layout: layoutFor(ACT[r.look] || ACT.Preset, r.look),
+        fx: (FX_IN[r.look] || []).filter(id => fxLib.some(x => x.id === id)), house: r.house, crowd: r.crowd || 'seated', rave: !!r.rave,
+        fog: FOG_FOR[r.look] || 0, confetti: !!r.confetti, screen };
+    });
+    cues = newCues;
+    if (deck.length) { DECK = deck; editSlide = deck[0].id; }
+    ceIdx = -1; programmer = {};
+    if (CHURCH) buildStrip();
+    gotoIdx(0, true, true); applySettings(); changed();
+    const songs = newCues.filter((c, i) => classify(items[i], 0).kind === 'song').length;
+    $('plan-out').textContent = 'Built ' + newCues.length + ' cues (' + songs + ' song' + (songs === 1 ? '' : 's') + ') and ' + deck.length + ' slides. Check the song cues: anything not recognised as a service element is treated as a song. Ctrl+Z undoes it.';
+    fb('Service plan loaded: ' + newCues.length + ' cues. Press Go to run it');
+    kldTrack('admin/plan-import');
+  });
+
+  // ---- 6. Music: cue points on a song's waveform ----
+  const au = new Audio(); au.preload = 'auto';
+  let muPeaks = null, muPrev = 0, muRaf = 0, muFile = '';
+  const muMarks = () => ((SETTINGS.music && SETTINGS.music.marks) || []).slice().sort((a, b) => a.t - b.t);
+  function muDraw() {
+    const cv = $('mu-wave'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, dur = au.duration || 0;
+    ctx.fillStyle = '#12151C'; ctx.fillRect(0, 0, W, H);
+    if (muPeaks) {
+      ctx.fillStyle = '#4A5468';
+      muPeaks.forEach((p, i) => { const h = Math.max(1, p * (H - 16)); ctx.fillRect(i, (H - h) / 2, 1, h); });
+    } else {
+      ctx.fillStyle = '#5A6274'; ctx.font = '24px system-ui, sans-serif'; ctx.fillText('Load a song to see its waveform', 20, H / 2 + 8);
+    }
+    if (dur) {
+      const px = au.currentTime / dur * W;
+      ctx.fillStyle = 'rgba(240,162,74,.18)'; ctx.fillRect(0, 0, px, H);
+      muMarks().forEach(m => {
+        const x = m.t / dur * W; ctx.fillStyle = '#F0A24A'; ctx.fillRect(x - 1, 0, 2, H);
+        ctx.font = '600 18px ui-monospace, monospace'; ctx.fillText('Q' + m.cue, x + 4, 20);
+      });
+      ctx.fillStyle = '#fff'; ctx.fillRect(px - 1, 0, 2, H);
+    }
+    $('mu-time').textContent = mmss(au.currentTime) + ' / ' + mmss(au.duration);
+  }
+  function muList() {
+    const box = $('mu-marks'); box.innerHTML = '';
+    muMarks().forEach(m => {
+      const c = cues.find(x => x.num === m.cue);
+      const s = document.createElement('span');
+      s.innerHTML = '<b>' + mmss(m.t) + '</b> → Q' + esc(m.cue) + ' ' + esc(c ? c.name : '(missing)') + ' <button type="button" aria-label="Remove cue point">✕</button>';
+      s.querySelector('button').addEventListener('click', () => { remember('music'); setS('music', Object.assign({}, SETTINGS.music, { marks: muMarks().filter(x => x !== m) })); changed(); muList(); muDraw(); });
+      box.appendChild(s);
+    });
+    if (!muMarks().length) box.innerHTML = '<span>No cue points yet. Play the song, pick a cue and press "Add cue point here".</span>';
+  }
+  function muCueOptions() {
+    const sel = $('mu-cue'), keep = sel.value; sel.innerHTML = '';
+    cues.forEach(c => sel.add(new Option(c.num + ' · ' + c.name, c.num)));
+    if (keep && cues.some(c => String(c.num) === keep)) sel.value = keep;
+  }
+  function muTick() {
+    const t = au.currentTime;
+    if (t >= muPrev) muMarks().forEach(m => { if (m.t > muPrev && m.t <= t) { const i = cues.findIndex(c => c.num === m.cue); if (i >= 0) gotoIdx(i, false, true); } });
+    muPrev = t; muDraw();
+    if (!au.paused) muRaf = requestAnimationFrame(muTick);
+  }
+  $('mu-file').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+    if (au.src) URL.revokeObjectURL(au.src);
+    au.src = URL.createObjectURL(file); muFile = file.name; muPeaks = null; muPrev = 0;
+    const saved = SETTINGS.music && SETTINGS.music.name;
+    $('mu-name').textContent = file.name + (saved && saved !== file.name && muMarks().length ? '. The cue points were made for "' + saved + '"' : '');
+    if (!saved || !muMarks().length) setS('music', Object.assign({}, SETTINGS.music || {}, { name: file.name, marks: muMarks() }));
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC(); const buf = await ctx.decodeAudioData(await file.arrayBuffer()); ctx.close && ctx.close();
+      const ch = buf.getChannelData(0), W = $('mu-wave').width, step = Math.floor(ch.length / W) || 1, pk = new Float32Array(W);
+      let mx = 0.001;
+      for (let i = 0; i < W; i++) { let m = 0; for (let j = i * step, e2 = Math.min(ch.length, j + step); j < e2; j += 16) { const v = Math.abs(ch[j]); if (v > m) m = v; } pk[i] = m; if (m > mx) mx = m; }
+      muPeaks = pk.map(v => v / mx);
+    } catch (err) { fb('Could not draw this song\'s waveform, but it will still play', true); }
+    au.addEventListener('loadedmetadata', muDraw, { once: true }); muDraw();
+    fb('Song loaded. Press Play, and at each moment pick a cue and press Add cue point here');
+  });
+  $('mu-play').addEventListener('click', () => {
+    if (!au.src) { fb('Load a song first', true); return; }
+    if (au.paused) { muPrev = au.currentTime; au.play().then(() => { $('mu-play').textContent = 'Pause'; muRaf = requestAnimationFrame(muTick); }).catch(() => fb('The browser blocked playback. Click Play again', true)); }
+    else { au.pause(); $('mu-play').textContent = 'Play'; cancelAnimationFrame(muRaf); }
+  });
+  au.addEventListener('ended', () => { $('mu-play').textContent = 'Play'; cancelAnimationFrame(muRaf); muDraw(); });
+  $('mu-wave').addEventListener('click', e => {
+    if (!au.duration) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    au.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * au.duration; muPrev = au.currentTime; muDraw();
+  });
+  $('mu-mark').addEventListener('click', () => {
+    if (!au.src || !au.duration) { fb('Load a song first', true); return; }
+    const t = Math.round(au.currentTime * 10) / 10, cue = +$('mu-cue').value;
+    remember('music');
+    const marks = muMarks().filter(m => Math.abs(m.t - t) > 0.05).concat([{ t, cue }]);
+    setS('music', { name: muFile || (SETTINGS.music && SETTINGS.music.name) || '', marks }); changed(); muList(); muDraw();
+    const i = cues.findIndex(c => c.num === cue); if (i >= 0 && i + 1 < cues.length) $('mu-cue').value = cues[i + 1].num;
+    fb('Cue point at ' + mmss(t) + ' runs cue ' + cue);
+  });
+  $('mu-clear').addEventListener('click', () => { if (!muMarks().length) return; remember('music'); setS('music', Object.assign({}, SETTINGS.music, { marks: [] })); changed(); muList(); muDraw(); fb('Cue points cleared. Ctrl+Z brings them back'); });
+  paneHooks.music = () => { muCueOptions(); muList(); muDraw(); };
+
+  // ---- 4. MIDI fader board ----
+  const MIDI_CTL = [['gm', 'Grand master'], ['seq', 'Main'], ['foh', 'FOH'], ['over', 'Elecs'], ['floor', 'Floor'], ['haze', 'Haze'], ['fog', 'Fog'], ['house', 'House'],
+    ['go', 'Go'], ['back', 'Back'], ['blind', 'Blinder (hold)'], ['prev', 'Previous slide'], ['next', 'Next slide'], ['confetti', 'Confetti']];
+  const FADERS = new Set(['gm', 'seq', 'foh', 'over', 'floor', 'haze', 'fog', 'house']);
+  const MIDI_DEFAULT = () => Object.fromEntries(MIDI_CTL.map(([k], i) => [k, i < 8 ? { t: 'cc', ch: -1, n: i + 1 } : { t: 'note', ch: -1, n: 36 + i - 8 }]));
+  let midiMap = lsGet('kld-midi', {}), midiLearn = null, midiAccess = null;
+  const midiHeld = {};
+  const midiLabel = m => m ? (m.t === 'cc' ? 'CC ' : 'Note ') + m.n + (m.ch >= 0 ? ' ch ' + (m.ch + 1) : '') : 'not set';
+  function midiRender() {
+    const box = $('midi-map'); box.innerHTML = '';
+    MIDI_CTL.forEach(([k, label]) => {
+      const d = document.createElement('div'); if (midiLearn === k) d.className = 'learning';
+      d.innerHTML = '<span>' + esc(label) + '</span><code>' + (midiLearn === k ? 'move a control…' : esc(midiLabel(midiMap[k]))) + '</code><button type="button">' + (midiLearn === k ? 'Cancel' : 'Learn') + '</button>';
+      d.querySelector('button').addEventListener('click', () => { midiLearn = midiLearn === k ? null : k; midiRender(); if (midiLearn && !midiAccess) midiConnect(); });
+      box.appendChild(d);
+    });
+  }
+  function midiPress(k, down) {
+    if (!isAdmin) return;
+    if (k === 'blind') { blind(down); return; }
+    if (!down) return;
+    if (k === 'go') go(); else if (k === 'back') back();
+    else if (k === 'next' || k === 'prev') { if (CHURCH) stepSlide(k === 'next' ? 1 : -1); }
+    else if (k === 'confetti') $('tool-confetti').click();
+  }
+  function midiMsg(e) {
+    const [st, d1, d2 = 0] = e.data, cmd = st & 0xf0, ch = st & 0x0f;
+    let t, val, down;
+    if (cmd === 0xB0) { t = 'cc'; val = d2; down = d2 >= 64; }
+    else if (cmd === 0x90 || cmd === 0x80) { t = 'note'; down = cmd === 0x90 && d2 > 0; val = down ? 127 : 0; }
+    else return;
+    if (midiLearn) {
+      if (t === 'note' && !down) return;
+      Object.keys(midiMap).forEach(k => { const m = midiMap[k]; if (m && m.t === t && m.n === d1 && (m.ch === ch || m.ch < 0)) delete midiMap[k]; });
+      midiMap[midiLearn] = { t, ch, n: d1 }; lsSet('kld-midi', midiMap);
+      $('midi-status').textContent = 'Learned ' + midiLabel(midiMap[midiLearn]) + ' for ' + MIDI_CTL.find(x => x[0] === midiLearn)[1] + '.';
+      midiLearn = null; midiRender(); return;
+    }
+    Object.entries(midiMap).forEach(([k, m]) => {
+      if (!m || m.t !== t || m.n !== d1 || (m.ch >= 0 && m.ch !== ch)) return;
+      if (FADERS.has(k)) {
+        if (!isAdmin) return;
+        remember('fader-' + k); if (k === 'house') houseAnim = null;
+        masters[k] = Math.round(val / 127 * 100); syncFader(k); changed();
+      } else {
+        const was = !!midiHeld[k]; midiHeld[k] = down;
+        if (down !== was) midiPress(k, down);
+      }
+    });
+  }
+  async function midiConnect() {
+    if (!navigator.requestMIDIAccess) { $('midi-status').textContent = 'This browser has no MIDI support. Use Chrome or Edge on a computer, on the live website.'; return; }
+    try {
+      midiAccess = await navigator.requestMIDIAccess();
+      const hook = () => {
+        const ins = [...midiAccess.inputs.values()];
+        ins.forEach(i => { i.onmidimessage = midiMsg; });
+        $('midi-status').textContent = ins.length ? 'Connected: ' + ins.map(i => i.name).join(', ') + '. ' + (Object.keys(midiMap).length ? 'Move a fader to test it.' : 'Click Learn next to a control, or Use the default map.') : 'No MIDI controller found. Plug one in; it connects by itself.';
+        $('midi-connect').textContent = ins.length ? 'MIDI connected' : 'Connect a MIDI controller';
+      };
+      midiAccess.onstatechange = hook; hook();
+      lsSet('kld-midi-on', true);
+    } catch (err) { $('midi-status').textContent = 'MIDI access was blocked. Allow MIDI for this site in the browser, then try again.'; }
+  }
+  $('midi-connect').addEventListener('click', midiConnect);
+  $('midi-default').addEventListener('click', () => { midiMap = MIDI_DEFAULT(); lsSet('kld-midi', midiMap); midiRender(); fb('Default map: CC 1 to 8 are the faders, pads (notes 36 to 41) are Go, Back, Blinder, slides and Confetti'); });
+  $('midi-clear').addEventListener('click', () => { midiMap = {}; lsSet('kld-midi', midiMap); midiRender(); });
+  if (lsGet('kld-midi-on', false) && navigator.requestMIDIAccess && isAdmin) midiConnect();
+
+  // ---- 5. Phone remote (through ntfy.sh) ----
+  let remTopic = lsGet('kld-remote', null), remES = null, remLast = '';
+  const newTopic = () => 'kld-' + [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (!remTopic) { remTopic = newTopic(); lsSet('kld-remote', remTopic); }
+  const remURL = () => new URL('remote.html', location.href.split('#')[0].split('?')[0]).href + '#' + remTopic;
+  function remSend(text) { try { fetch('https://ntfy.sh/' + remTopic + '-cue', { method: 'POST', body: text }).catch(() => {}); } catch (e) {} }
+  function remStatus() {
+    if (!remES) return;
+    const c = cues[curIdx], n = cues[curIdx + 1];
+    const t = (c ? 'Q' + c.num + ' ' + c.name : '') + (n ? '  ▸ next: Q' + n.num + ' ' + n.name : '  ▸ end of list');
+    if (t !== remLast) { remLast = t; remSend(t); }
+  }
+  function remCmd(m) {
+    if (!isAdmin) return;
+    const k = String(m || '').trim().toLowerCase();
+    if (k === 'go') go(); else if (k === 'back') back();
+    else if (k === 'blind-on') blind(true); else if (k === 'blind-off') blind(false);
+    else if (k === 'next' || k === 'prev') { if (CHURCH) stepSlide(k === 'next' ? 1 : -1); }
+    else if (k === 'confetti') $('tool-confetti').click();
+    else if (k === 'hello') { remLast = ''; remStatus(); }
+    else if (/^cue \d+(\.\d+)?$/.test(k)) gotoNum(+k.slice(4));
+  }
+  function remQR() {
+    const box = $('rem-qr'); box.innerHTML = '';
+    const draw = () => { try { new QRCode(box, { text: remURL(), width: 148, height: 148, correctLevel: QRCode.CorrectLevel.M }); } catch (e) { box.hidden = true; } };
+    if (window.QRCode) draw();
+    else { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload = draw; s.onerror = () => { box.hidden = true; }; document.head.appendChild(s); }
+  }
+  function remOn(on) {
+    if (remES) { remES.close(); remES = null; }
+    if (on && isAdmin) {
+      try {
+        remES = new EventSource('https://ntfy.sh/' + remTopic + '/sse');
+        remES.onmessage = ev => { let d; try { d = JSON.parse(ev.data); } catch (e) { return; } if (!d.event || d.event === 'message') remCmd(d.message); };
+        remES.onopen = () => { $('rem-info').textContent = 'Remote is on. Open the link on your phone (keep this page open). Anyone with the link can press Go, so make a new code if you share it by mistake.'; remLast = ''; remStatus(); };
+        remES.onerror = () => { $('rem-info').textContent = 'Waiting for the relay (ntfy.sh)… It reconnects by itself. The remote works on the live website.'; };
+      } catch (e) { $('rem-info').textContent = 'This browser could not connect to the relay.'; on = false; }
+    }
+    $('rem-on').setAttribute('aria-pressed', !!remES); $('rem-on').textContent = remES ? 'Turn off the phone remote' : 'Turn on the phone remote';
+    $('rem-box').hidden = !remES; if (remES) { $('rem-link').textContent = remURL(); remQR(); }
+    lsSet('kld-remote-on', !!remES);
+  }
+  $('rem-on').addEventListener('click', () => remOn(!remES));
+  $('rem-new').addEventListener('click', () => { remTopic = newTopic(); lsSet('kld-remote', remTopic); if (remES) remOn(true); fb('New remote code. Scan the new QR code; the old link no longer works'); });
+  setInterval(remStatus, 800);
+  if (lsGet('kld-remote-on', false) && isAdmin) remOn(true);
+
+  // ---- 2. Volunteer training ----
+  const LESSONS = [
+    { id: 'run', title: 'Run a service', steps: [
+      ['Press Go to run the next cue.', s => curIdx > s.cur, 'Go is the big button under the cue list.'],
+      ['Press Back to return to the previous cue.', s => curIdx < s.cur, 'Back is next to Go.'],
+      ['Jump straight to any cue by clicking it in the cue list.', s => Math.abs(curIdx - s.cur) > 1, 'Click a row two or more cues away.'],
+      ['Hold Blinder hit to flash the audience blinders.', () => blindHit, 'Press and hold the button, then let go.'],
+      ['Bring the House fader up, as you would for walk-out.', s => masters.house > Math.min(90, s.house + 20), 'Drag the House fader up.']
+    ] },
+    { id: 'look', title: 'Make and save a look', steps: [
+      ['Select some lights: click a group, a row in the fixture sheet or a number on the stage.', () => selection.length > 0, 'Groups are above the encoders.'],
+      ['Change them: turn the Dimmer encoder or click a colour.', () => Object.keys(programmer).length > 0, 'Drag an encoder up or down.'],
+      ['Press Store to save the look as a new cue.', s => cues.length > s.cues, 'Store is next to Go.'],
+      ['Undo it with Ctrl+Z (or the Undo button).', s => redoStack.length > s.redo, 'Everything can be undone.']
+    ] },
+    { id: 'screens', title: 'Screens and IMAG', church: true, steps: [
+      ['Put the IMAG camera on the side screens.', () => screenLive.mode === 'imag', 'IMAG camera is in the Screens bar.'],
+      ['Go back to slides with Next slide.', () => screenLive.mode === 'slide', 'Next ▸ is in the Screens bar.'],
+      ['Clear the screens with Black.', () => screenLive.mode === 'black', 'Black hides everything on the screens.']
+    ] },
+    { id: 'movers', title: 'Moving lights and effects', steps: [
+      ['Select a moving light (a spot, wash or beam).', () => selection.some(id => byId[id] && TYPES[byId[id].type] && TYPES[byId[id].type].moving), 'The Spots group works.'],
+      ['Choose Aim on the stage toolbar.', () => toolMode === 'aim', 'Then click the floor to point the lights there.'],
+      ['Turn the Fog fader above 50.', () => masters.fog > 50, 'Fog makes the beams show.'],
+      ['Press Rave mode.', () => raveMode, 'Every light moves to the beat.'],
+      ['Press Rave mode again to turn it off.', () => !raveMode, 'The lights return to the cue.']
+    ] }
+  ].filter(L => !L.church || CHURCH);
+  let trainProg = lsGet('kld-train', {}), trainAct = null, trainBase = null, trainStep = 0;
+  const trainSnap = () => ({ cur: curIdx, cues: cues.length, redo: redoStack.length, house: masters.house });
+  let trainBanner = null;
+  function trainRender() {
+    const box = $('train'); box.innerHTML = '';
+    LESSONS.forEach(L => {
+      const done = Math.min(trainProg[L.id] || 0, L.steps.length), act = trainAct === L;
+      const el = document.createElement('div'); el.className = 'lesson' + (act ? ' active' : '');
+      el.innerHTML = '<h4>' + esc(L.title) + '<small>' + (done >= L.steps.length ? 'Done ✓' : done + ' / ' + L.steps.length) + '</small></h4><ol>' +
+        L.steps.map((s, i) => '<li class="' + (act ? (i < trainStep ? 'done' : i === trainStep ? 'now' : '') : (i < done ? 'done' : '')) + '">' + esc(s[0]) + '</li>').join('') + '</ol>' +
+        (act && L.steps[trainStep] ? '<span class="hint">' + esc(L.steps[trainStep][2]) + '</span>' : '') +
+        '<div class="ap-sec"><button type="button" class="cbtn' + (act ? ' warn' : ' go') + '">' + (act ? 'Stop lesson' : done >= L.steps.length ? 'Do it again' : done ? 'Start over' : 'Start lesson') + '</button></div>';
+      el.querySelector('button').addEventListener('click', () => trainStart(act ? null : L));
+      box.appendChild(el);
+    });
+  }
+  function trainBannerSet() {
+    if (!trainAct) { if (trainBanner) { trainBanner.remove(); trainBanner = null; } return; }
+    if (!trainBanner) {
+      trainBanner = document.createElement('div'); trainBanner.className = 'train-banner'; trainBanner.setAttribute('aria-live', 'polite');
+      $('viewport').appendChild(trainBanner);
+    }
+    const s = trainAct.steps[trainStep];
+    trainBanner.innerHTML = '<b>' + esc(trainAct.title) + ' · ' + (trainStep + 1) + '/' + trainAct.steps.length + '</b><span>' + esc(s ? s[0] : 'Lesson complete. Well done!') + '</span><button type="button">' + (s ? 'Stop' : 'Close') + '</button>';
+    trainBanner.querySelector('button').addEventListener('click', () => trainStart(null));
+  }
+  function trainStart(L) {
+    trainAct = L; trainStep = 0; trainBase = trainSnap();
+    if (L) { trainProg[L.id] = 0; lsSet('kld-train', trainProg); fb('Lesson: ' + L.title + '. Follow the steps at the bottom of the stage'); kldTrack('admin/training-' + L.id); }
+    trainRender(); trainBannerSet();
+  }
+  setInterval(() => {
+    if (!trainAct || !isAdmin) return;
+    const s = trainAct.steps[trainStep]; if (!s) return;
+    let ok = false; try { ok = s[1](trainBase); } catch (e) {}
+    if (!ok) return;
+    trainStep++; trainBase = trainSnap();
+    trainProg[trainAct.id] = trainStep; lsSet('kld-train', trainProg);
+    if (trainStep >= trainAct.steps.length) { fb('Lesson complete: ' + trainAct.title); setTimeout(() => { if (trainAct && trainStep >= trainAct.steps.length) trainStart(null); }, 5000); }
+    trainRender(); trainBannerSet();
+  }, 300);
+  paneHooks.train = trainRender;
+
+  // ---- 3. Room ----
+  function roomFill() {
+    const r = roomCfg();
+    $('rm-rows').value = r.rows;
+    const near = (sel, v) => { const o = [...$(sel).options].reduce((a, b) => Math.abs(+b.value - v) < Math.abs(+a.value - v) ? b : a); $(sel).value = o.value; };
+    near('rm-width', r.width); near('rm-stage', r.stage);
+    const box = $('rm-bars'); box.innerHTML = '';
+    Object.entries(TRUSS).filter(([, T]) => !T.floor).forEach(([k, T]) => {
+      const l = document.createElement('label'); l.innerHTML = esc(T.name) + ' <input type="number" min="3" max="14" step="0.1"> m';
+      const inp = l.querySelector('input'); inp.value = (+T.y).toFixed(1);
+      inp.addEventListener('change', () => {
+        const T2 = TRUSS[k]; if (!T2 || !isAdmin) return;
+        const v = clamp(Math.round((+inp.value || T2.y) * 10) / 10, 3, 14); inp.value = v.toFixed(1);
+        if (v === T2.y) return;
+        remember('trim-' + k); T2.y = v; if (scene3d) { scene3d.removeBar(k); scene3d.addBar(k); } changed();
+        fb(T2.name + ' trimmed to ' + v.toFixed(1) + ' m');
+      });
+      box.appendChild(l);
+    });
+  }
+  $('rm-apply').addEventListener('click', () => {
+    if (!isAdmin) return;
+    const room = { rows: clamp(Math.round(+$('rm-rows').value || 12), 4, 24), width: +$('rm-width').value, stage: +$('rm-stage').value };
+    setSetting('room', room); saveShow(); saveDirty = false;
+    try { sessionStorage.removeItem('kld-room'); sessionStorage.removeItem('kld-room-hop'); } catch (e) {}
+    fb('Rebuilding the room…'); setTimeout(() => location.reload(), 150);
+  });
+  paneHooks.room = roomFill;
+
+  // ---- 10. Paperwork: light plot (SVG) and fixture list (CSV) ----
+  const PLOT_SYM = {
+    spot: (x, y) => '<path d="M' + x + ' ' + (y - 9) + 'L' + (x + 8) + ' ' + (y + 7) + 'L' + (x - 8) + ' ' + (y + 7) + 'Z"/>',
+    wash: (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="8"/>',
+    beam: (x, y) => '<path d="M' + x + ' ' + (y - 9) + 'L' + (x + 9) + ' ' + y + 'L' + x + ' ' + (y + 9) + 'L' + (x - 9) + ' ' + y + 'Z"/>',
+    profile: (x, y) => '<rect x="' + (x - 5) + '" y="' + (y - 10) + '" width="10" height="20" rx="2"/>',
+    fresnel: (x, y) => '<rect x="' + (x - 8) + '" y="' + (y - 7) + '" width="16" height="14" rx="5"/>',
+    par: (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="6"/>',
+    strobe: (x, y) => '<rect x="' + (x - 10) + '" y="' + (y - 4) + '" width="20" height="8"/>',
+    blinder: (x, y) => '<rect x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16"/>',
+    laser: (x, y) => '<path d="M' + (x - 8) + ' ' + (y + 6) + 'L' + x + ' ' + (y - 8) + 'L' + (x + 8) + ' ' + (y + 6) + '"/>'
+  };
+  function plotSVG() {
+    const zMax = Math.max(...Object.values(TRUSS).map(T => T.z)) + 1.6;
+    const S = 34, X0 = -14, X1 = 14, Z0 = -8.6, Z1 = Math.max(zMax, 13), W = (X1 - X0) * S, Hp = (Z1 - Z0) * S, TB = 176, H = Hp + TB;
+    const px = x => ((x - X0) * S).toFixed(1), pz = z => ((z - Z0) * S).toFixed(1);
+    const rm = roomCfg(), sw = 10 * rm.stage;
+    let g = '';
+    g += '<rect x="' + px(-sw) + '" y="' + pz(-8) + '" width="' + (2 * sw * S) + '" height="' + (13 * S) + '" fill="#f4f4f4" stroke="#999"/>';
+    if (CHURCH) g += '<path d="M' + px(-6.5 * rm.stage) + ' ' + pz(5) + ' A' + (6.5 * rm.stage * S) + ' ' + (6.5 * rm.stage * S) + ' 0 0 0 ' + px(6.5 * rm.stage) + ' ' + pz(5) + '" fill="#f4f4f4" stroke="#999"/>';
+    g += '<text x="' + px(0) + '" y="' + pz(-1.5) + '" class="lbl" text-anchor="middle" fill="#bbb">STAGE</text>';
+    g += '<line x1="' + px(0) + '" y1="' + pz(-8.4) + '" x2="' + px(0) + '" y2="' + pz(Z1 - 0.4) + '" stroke="#bbb" stroke-dasharray="10 6"/><text x="' + (+px(0) + 4) + '" y="' + (+pz(Z1 - 0.4) - 4) + '" class="sm" fill="#999">CL</text>';
+    const counts = {};
+    Object.entries(TRUSS).forEach(([k, T]) => {
+      const z = T.floor ? T.z - 0.8 : T.z;
+      g += '<line x1="' + px(T.min - 0.3) + '" y1="' + pz(z) + '" x2="' + px(T.max + 0.3) + '" y2="' + pz(z) + '" stroke="#222" stroke-width="' + (T.floor ? 1.5 : 3) + '"' + (T.floor ? ' stroke-dasharray="6 4"' : '') + '/>';
+      const left = T.min < -10 || T.floor;
+      g += '<text x="' + (left ? px(T.min - 0.5) : px(T.max + 0.6)) + '" y="' + (+pz(z) + (T.floor ? -3 : 4)) + '" class="sm" text-anchor="' + (left ? 'end' : 'start') + '">' + esc(T.name) + (T.floor ? '' : ' · ' + (+T.y).toFixed(1) + ' m') + '</text>';
+    });
+    // Numbers go above each symbol; where two lights sit close together the second number drops below.
+    const lastX = {};
+    FIX.filter(f => !FLAT(f.type) && TRUSS[f.truss]).map(f => ({ f, x: +val(f.id, 'x') })).sort((a, b) => a.x - b.x).forEach(({ f, x: xm }) => {
+      const T = TRUSS[f.truss], x = +px(xm), y = +pz(T.floor ? T.z - 0.8 : T.z);
+      counts[f.type] = (counts[f.type] || 0) + 1;
+      const L = lastX[f.truss] || { x: -1e9, up: false }, up = !(x - L.x < 22 && L.up);
+      lastX[f.truss] = { x, up };
+      g += '<g class="fx">' + (PLOT_SYM[f.type] || PLOT_SYM.par)(x, y) + '</g><text x="' + x + '" y="' + (up ? y - 13 : y + 21) + '" class="num" text-anchor="middle">' + f.id + '</text>';
+    });
+    const flat = FIX.filter(f => FLAT(f.type)).map(f => typeName(f) + ' ' + f.id).join(', ');
+    // Legend and title block
+    let lg = '';
+    Object.keys(TYPES).filter(t => counts[t]).forEach((t, i) => { const lx = 20 + (i % 5) * ((W - 40) / 5), ly = Hp + 30 + Math.floor(i / 5) * 28; lg += '<g class="fx">' + PLOT_SYM[t](lx + 10, ly) + '</g><text x="' + (lx + 26) + '" y="' + (ly + 5) + '" class="sm">' + esc(TYPES[t].label) + ' × ' + counts[t] + '</text>'; });
+    const total = FIX.filter(f => !FLAT(f.type)).length, date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    const tb = '<rect x="0" y="' + Hp + '" width="' + W + '" height="' + TB + '" fill="#fff" stroke="#222"/>' + lg +
+      '<text x="20" y="' + (Hp + 100) + '" class="sm">' + esc(flat ? 'Also in the rig: ' + flat + '. ' : '') + 'Numbers are console channels. Positions are from centre line; heights are trim above the stage.</text>' +
+      '<rect x="' + (W - 420) + '" y="' + (Hp + 116) + '" width="420" height="60" fill="#111"/>' +
+      '<text x="' + (W - 405) + '" y="' + (Hp + 142) + '" class="ttl" style="fill:#fff">KINGS LIGHTING DESIGN</text>' +
+      '<text x="' + (W - 405) + '" y="' + (Hp + 162) + '" class="sm" style="fill:#ddd">Light plot · ' + (CHURCH ? 'Mega church' : 'Theater') + ' · ' + total + ' fixtures · ' + esc(date) + '</text>' +
+      '<text x="20" y="' + (Hp + 150) + '" class="sm">Kings Lighting Design · Egg Harbor Township, NJ · noahking110@gmail.com · (609) 703-2604</text>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" font-family="Helvetica, Arial, sans-serif">' +
+      '<style>.sm{font-size:12px;fill:#333}.lbl{font-size:40px;font-weight:700;letter-spacing:8px}.num{font-size:10px;font-weight:700;fill:#000}.ttl{font-size:18px;font-weight:700;letter-spacing:2px}.fx path,.fx circle,.fx rect{fill:#fff;stroke:#000;stroke-width:1.6}</style>' +
+      '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' + g + tb + '</svg>';
+  }
+  function download(name, text, type) {
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type }));
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000); return true;
+    } catch (e) { fb('This page could not start a download', true); return false; }
+  }
+  $('pw-plot').addEventListener('click', () => { if (download('light-plot.svg', plotSVG(), 'image/svg+xml')) fb('Downloading light-plot.svg. Open it in a browser and print, or place it in your paperwork'); kldTrack('admin/plot'); });
+  $('pw-csv').addEventListener('click', () => {
+    const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const rows = [['Channel', 'Type', 'Position', 'Offset from centre (m)', 'Trim height (m)', 'Rave rig']];
+    FIX.slice().sort((a, b) => a.id - b.id).forEach(f => {
+      const T = TRUSS[f.truss];
+      rows.push([f.id, FLAT(f.type) ? typeName(f) : TYPES[f.type].label, T ? T.name : (f.type === 'cyc' ? 'Cyclorama' : 'Set'), FLAT(f.type) ? '' : (+val(f.id, 'x')).toFixed(2), T && !T.floor ? (+T.y).toFixed(1) : '', f.rave ? 'Yes' : '']);
+    });
+    if (download('fixture-list.csv', rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv')) fb('Downloading fixture-list.csv (' + FIX.length + ' lights)');
+  });
+  paneHooks.paper = () => { $('pw-preview').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(plotSVG()); };
+
+  // ---- 7. Forms that email (FormSubmit) ----
+  const formTo = () => (SETTINGS.formEmail || '').trim();
+  const emailOn = () => SETTINGS.formMode === 'email' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formTo());
+  async function sendForm(subject, fields) {
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(formTo()), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields))
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || String(d.success) === 'false') throw new Error(d.message || 'Send failed');
+    return d;
+  }
+  ['fm-copy', 'fm-email'].forEach(id => $(id).addEventListener('change', e => {
+    if (!e.target.checked) return;
+    if (id === 'fm-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('fm-to').value.trim())) { fb('Type the email address enquiries should go to', true); $('fm-to').focus(); }
+    setSetting('formMode', id === 'fm-email' ? 'email' : 'copy', id === 'fm-email' ? 'Enquiries will be emailed to ' + formTo() + '. The first one sends you an activation email from FormSubmit' : 'Visitors copy their enquiry and email it themselves');
+  }));
+  $('fm-to').addEventListener('change', () => setSetting('formEmail', $('fm-to').value.trim(), 'Enquiries go to ' + $('fm-to').value.trim()));
+
+  // ---- 8. Estimate (quote builder) ----
+  const QT_LIGHTS = { s: 12, m: 24, l: 40, xl: 64 }, QT_MULT = { church: 1, theater: 1.1, event: 1.2 };
+  const QT_PKG = {
+    design: ['Design package', ['Site visit and venue survey', 'Light plot, fixture list and focus notes', 'Cue list programmed in the 3D previs']],
+    upgrade: ['Upgrade package', ['Design and light plot', 'New LED fixtures for key, wash and stage colour', 'Console programming and a volunteer training session']],
+    full: ['Full system', ['Design, fixtures, rigging and console', 'Installation, focus and programming', 'Volunteer training and a first-Sunday or opening-night call']]
+  };
+  function quoteCalc() {
+    const R = Object.assign({}, DEFAULT_SETTINGS.rates, SETTINGS.rates || {});
+    const v = $('q-venue').value, sz = $('q-size').value, goal = $('q-goal').value;
+    const lights = QT_LIGHTS[sz] || 24, base = Math.max(+R.minimum || 0, lights * (+R[goal] || 0) * (QT_MULT[v] || 1));
+    const r500 = x => Math.max(500, Math.round(x / 500) * 500);
+    return { v, sz, goal, lights, lo: r500(base * 0.85), hi: r500(base * 1.25), pkg: QT_PKG[goal] };
+  }
+  const money = n => '$' + n.toLocaleString('en-US');
+  function quoteShow() {
+    const q = quoteCalc();
+    $('quote-out').innerHTML = '<span class="pkg">' + esc(q.pkg[0]) + ' · about ' + q.lights + ' lights</span><span class="price">' + money(q.lo) + ' to ' + money(q.hi) + '</span><ul>' + q.pkg[1].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><small>A ballpark only, before a site visit. Rigging, power and travel can change it.</small>';
+  }
+  ['q-venue', 'q-size', 'q-goal'].forEach(id => $(id).addEventListener('change', () => { quoteShow(); kldTrack('estimate/changed'); }));
+  $('quote-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const st = $('quote-status'), q = quoteCalc(), name = $('q-name').value.trim(), email = $('q-email').value.trim();
+    if ($('q-hp').value) return;
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = 'Add your name and a valid email so we can reply.'; st.className = 'form-status err'; return; }
+    const sel = id => $(id).options[$(id).selectedIndex].text;
+    const fields = { Name: name, Email: email, Venue: sel('q-venue'), Seats: sel('q-size'), Need: sel('q-goal'), Estimate: money(q.lo) + ' to ' + money(q.hi), _replyto: email };
+    kldTrack('estimate/sent');
+    if (emailOn()) {
+      st.textContent = 'Sending…'; st.className = 'form-status';
+      try { await sendForm('Lighting estimate request from ' + name, fields); st.textContent = 'Sent. We will reply to ' + email + ' within two working days.'; st.className = 'form-status ok'; }
+      catch (err) { st.textContent = 'It did not send. Please email ' + formTo() + ' directly.'; st.className = 'form-status err'; }
+    } else {
+      const body = Object.entries(fields).filter(([k]) => k[0] !== '_').map(([k, v]) => k + ': ' + v).join('\n');
+      location.href = 'mailto:' + encodeURIComponent(formTo() || 'noahking110@gmail.com') + '?subject=' + encodeURIComponent('Lighting estimate request') + '&body=' + encodeURIComponent(body);
+      st.textContent = 'Your email app should open with the estimate filled in.'; st.className = 'form-status';
+    }
+  });
+  function ratesFill() {
+    const box = $('qt-rates'); if (box.childElementCount) { Object.entries(Object.assign({}, DEFAULT_SETTINGS.rates, SETTINGS.rates)).forEach(([k, v]) => { const i = box.querySelector('[data-rate="' + k + '"]'); if (i && document.activeElement !== i) i.value = v; }); return; }
+    [['design', 'Design'], ['upgrade', 'Upgrade'], ['full', 'Full system'], ['minimum', 'Minimum job']].forEach(([k, label]) => {
+      const l = document.createElement('label'); l.innerHTML = esc(label) + ' $<input type="number" min="0" step="5" data-rate="' + k + '">';
+      const i = l.querySelector('input'); i.value = Object.assign({}, DEFAULT_SETTINGS.rates, SETTINGS.rates)[k];
+      i.addEventListener('change', () => { const rates = Object.assign({}, DEFAULT_SETTINGS.rates, SETTINGS.rates, { [k]: clamp(Math.round(+i.value || 0), 0, 100000) }); setSetting('rates', rates); quoteShow(); });
+      box.appendChild(l);
+    });
+  }
+  $('qt-on').addEventListener('change', e => setSetting('quote', e.target.checked, e.target.checked ? 'The estimate tool is on the website, above the booking form' : 'Estimate tool hidden'));
+
+  // ---- 9. Portfolio and testimonials ----
+  const projBox = $('projects'), sampleCards = [...projBox.children];
+  const safeImg = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
+  function siteRender() {
+    const pf = SETTINGS.portfolio || [];
+    projBox.querySelectorAll('.proj.custom').forEach(n => n.remove());
+    sampleCards.forEach(n => { n.hidden = pf.length > 0; });
+    pf.forEach(p => {
+      const a = document.createElement('article'); a.className = 'proj custom';
+      const img = safeImg(p.img);
+      a.innerHTML = '<div class="proj-img">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.title || 'Project photo') + '" loading="lazy">' : '<canvas width="480" height="360" aria-hidden="true"></canvas>') + (p.tag ? '<span class="tag">' + esc(p.tag.toUpperCase()) + '</span>' : '') + '</div>' +
+        '<h3>' + esc(p.title || 'Untitled project') + '</h3>' + (p.meta ? '<span class="venue">' + esc(p.meta) + '</span>' : '') + (p.text ? '<p>' + esc(p.text) + '</p>' : '');
+      if (!img) { const c = a.querySelector('canvas'), x = c.getContext('2d'); const gr = x.createRadialGradient(240, 120, 10, 240, 200, 320); gr.addColorStop(0, '#F0A24A'); gr.addColorStop(0.35, '#3a1d4a'); gr.addColorStop(1, '#07080c'); x.fillStyle = gr; x.fillRect(0, 0, 480, 360); }
+      projBox.appendChild(a);
+    });
+    const tm = (SETTINGS.testimonials || []).filter(t => t.quote);
+    const tb = $('testimonials'); tb.hidden = !tm.length;
+    tb.innerHTML = tm.map(t => '<blockquote><p>“' + esc(t.quote) + '”</p>' + (t.who ? '<cite>' + esc(t.who) + '</cite>' : '') + '</blockquote>').join('');
+    const qOn = !!SETTINGS.quote && !(SETTINGS.hidden || []).includes('brief');
+    $('quote').hidden = !qOn; document.querySelectorAll('.nav a[href="#quote"]').forEach(a => { a.hidden = !qOn; });
+    if (qOn && !$('quote-out').childElementCount) quoteShow();
+    const em = emailOn();
+    $('brief-send').textContent = em ? 'Send my enquiry' : 'Prepare my enquiry';
+  }
+  function listEditor(boxId, key, fields, blank) {
+    const box = $(boxId); box.innerHTML = '';
+    (SETTINGS[key] || []).forEach((item, i) => {
+      const d = document.createElement('div'); d.className = 'pf-item';
+      d.innerHTML = fields.map(([k, label, kind]) => kind === 'area' ? '<textarea data-k="' + k + '" placeholder="' + esc(label) + '" aria-label="' + esc(label) + '"></textarea>' : '<input type="' + (kind || 'text') + '" data-k="' + k + '" placeholder="' + esc(label) + '" aria-label="' + esc(label) + '">').join('') +
+        '<div class="pf-act"><button type="button" data-a="up">Move up</button><button type="button" data-a="del">Remove</button></div>';
+      d.querySelectorAll('[data-k]').forEach(inp => {
+        inp.value = item[inp.dataset.k] || '';
+        inp.addEventListener('change', () => { const list = clone(SETTINGS[key] || []); if (!list[i]) return; list[i][inp.dataset.k] = inp.value.trim().slice(0, 400); setSetting(key, list); });
+      });
+      d.querySelector('[data-a="del"]').addEventListener('click', () => { const list = clone(SETTINGS[key] || []); list.splice(i, 1); setSetting(key, list, 'Removed. Ctrl+Z brings it back'); listEditor(boxId, key, fields, blank); });
+      d.querySelector('[data-a="up"]').addEventListener('click', () => { if (!i) return; const list = clone(SETTINGS[key] || []); [list[i - 1], list[i]] = [list[i], list[i - 1]]; setSetting(key, list); listEditor(boxId, key, fields, blank); });
+      box.appendChild(d);
+    });
+  }
+  const PF_FIELDS = [['title', 'Project name'], ['meta', 'Venue · size · date'], ['tag', 'Tag (e.g. CHURCH)'], ['img', 'Image address (https://…)', 'url'], ['text', 'What you did', 'area']];
+  const TM_FIELDS = [['who', 'Name, role, church or company'], ['quote', 'What they said', 'area']];
+  $('pf-add').addEventListener('click', () => { setSetting('portfolio', (SETTINGS.portfolio || []).concat([{ title: '', meta: '', tag: '', img: '', text: '' }]), 'Project added. Fill it in; it replaces the sample productions'); listEditor('pf-list', 'portfolio', PF_FIELDS); const f = $('pf-list').lastElementChild; if (f) f.querySelector('input').focus(); });
+  $('pf-reset').addEventListener('click', () => { if (!(SETTINGS.portfolio || []).length) return; setSetting('portfolio', [], 'Your projects were removed; the samples are back. Ctrl+Z undoes it'); listEditor('pf-list', 'portfolio', PF_FIELDS); });
+  $('tm-add').addEventListener('click', () => { setSetting('testimonials', (SETTINGS.testimonials || []).concat([{ who: '', quote: '' }])); listEditor('tm-list', 'testimonials', TM_FIELDS); const f = $('tm-list').lastElementChild; if (f) f.querySelector('textarea').focus(); });
+  paneHooks.site = () => { listEditor('pf-list', 'portfolio', PF_FIELDS); listEditor('tm-list', 'testimonials', TM_FIELDS); ratesFill(); };
+
+  V2 = {
+    site: siteRender,
+    admin() {
+      $('fm-copy').checked = SETTINGS.formMode !== 'email'; $('fm-email').checked = SETTINGS.formMode === 'email';
+      if (document.activeElement !== $('fm-to')) $('fm-to').value = SETTINGS.formEmail || '';
+      $('qt-on').checked = !!SETTINGS.quote;
+      ratesFill();
+      const open = (tabBtns.find(b => b.getAttribute('aria-selected') === 'true') || {}).dataset;
+      if (open && open.tab === 'music') { muCueOptions(); muList(); muDraw(); }
+      if (open && open.tab === 'site' && !$('pf-list').contains(document.activeElement) && !$('tm-list').contains(document.activeElement)) { listEditor('pf-list', 'portfolio', PF_FIELDS); listEditor('tm-list', 'testimonials', TM_FIELDS); }
+    },
+    sendForm, emailOn
+  };
+  openTab(seenV2 ? lsGet('kld-ap-tab', 'show') : 'new');
+  applySettings();
+
   // Auto-play for visitors: steps through the cue list and loops back to the start.
   let autoT = performance.now();
   setInterval(() => {
@@ -3213,6 +4061,10 @@ function kldTrack(name) {
         try { if (!sessionStorage.getItem('kld-venue-hop')) { sessionStorage.setItem('kld-venue-hop', '1'); localStorage.setItem('kld-venue', d.venue); location.reload(); return; } } catch (e) {}
       }
       applyShow(d);
+      // The published show was made for a different room size: rebuild the model once with it.
+      if (SETTINGS.room && JSON.stringify(roomCfg()) !== BUILT_ROOM) {
+        try { if (!sessionStorage.getItem('kld-room-hop')) { sessionStorage.setItem('kld-room-hop', '1'); sessionStorage.setItem('kld-room', JSON.stringify(SETTINGS.room)); location.reload(); return; } } catch (e) {}
+      }
       const si = cues.findIndex(c => c.num === (SETTINGS.startCue || 1));
       gotoIdx(si >= 0 ? si : 0, true, true);
       fb(isAdmin ? 'Loaded the published show from show.json' : 'Ready');
@@ -3458,9 +4310,21 @@ function kldTrack(name) {
   document.querySelectorAll('canvas[data-scene]').forEach(c => scenes[c.dataset.scene](c.getContext('2d'), c.width, c.height));
 
   // ---------- Enquiry builder ----------
-  $('brief-form').addEventListener('submit', e => {
-    kldTrack('enquiry/prepared');
+  $('brief-form').addEventListener('submit', async e => {
     e.preventDefault();
+    if ($('f-hp').value) return;
+    if (V2 && V2.emailOn()) {
+      const st = $('brief-status'), name = $('f-name').value.trim(), email = $('f-email').value.trim();
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = 'Add your name and a valid email so we can reply.'; st.className = 'form-status err'; return; }
+      st.textContent = 'Sending…'; st.className = 'form-status'; $('brief-send').disabled = true;
+      try {
+        await V2.sendForm('Production enquiry from ' + name, { Name: name, Email: email, Production: $('f-type').value, 'Venue size': $('f-area').value, 'First tech': $('f-tech').value, 'About the show': $('f-notes').value, _replyto: email });
+        kldTrack('enquiry/sent'); st.textContent = 'Thank you, ' + name + '. Your enquiry is on its way; we reply within two working days.'; st.className = 'form-status ok';
+      } catch (err) { st.textContent = 'It did not send. Please email noahking110@gmail.com or call (609) 703-2604.'; st.className = 'form-status err'; }
+      $('brief-send').disabled = false;
+      return;
+    }
+    kldTrack('enquiry/prepared');
     const txt = [
       'New production enquiry',
       '----------------------',
