@@ -180,6 +180,8 @@ a { color: inherit; }
 .quote-out small { color: var(--muted); font-size: 13px; }
 .proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .proj-img.logo { background: #fff; }
+.proj-img.wide { background: linear-gradient(#020c42, #0a3a9e); }
+.proj-img.wide img { object-fit: cover; object-position: 100% 50%; }
 .proj-img.logo img { object-fit: contain; padding: 6%; box-sizing: border-box; }
 .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px; }
 .testimonials blockquote { margin: 0; padding: 20px 22px; background: var(--surface); border-radius: 6px; border-left: 3px solid var(--accent); display: grid; gap: 10px; }
@@ -843,7 +845,7 @@ Walk-out</textarea>
       </div>
       <div class="projects" id="projects">
         <article class="proj">
-          <div class="proj-img"><canvas data-scene="play" width="480" height="360" aria-label="Previs frame: a lone figure in a pool of light in front of a deep blue cyclorama"></canvas><span class="tag">MUSICAL</span></div>
+          <div class="proj-img wide"><img src="frozen.jpg" alt="Frozen, the Broadway musical" width="738" height="345" loading="lazy"><span class="tag">MUSICAL</span></div>
           <h3 data-edit="w-frozen">Frozen</h3>
           <span class="venue" data-edit="w-frozen-venue">Egg Harbor Township High School · 2026</span>
           <p data-edit="w-frozen-text">Lighting design for Egg Harbor Township High School's production of Frozen.</p>
