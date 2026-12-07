@@ -82,7 +82,7 @@ a { color: inherit; }
 .brand-mark { width: 22px; height: 22px; position: relative; }
 .brand-mark::before { content: ""; position: absolute; left: 50%; top: 0; width: 6px; height: 4px; transform: translateX(-50%); background: var(--stage-fg); border-radius: 1px; }
 .brand-mark::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; bottom: 0; background: linear-gradient(var(--beam), transparent); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); opacity: .9; }
-.nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; font-size: 14px; }
 .nav a { text-decoration: none; color: var(--stage-muted); }
 .nav a:hover { color: var(--stage-fg); }
 
@@ -214,6 +214,26 @@ a { color: inherit; }
 .console .scr-fields input, .console .scr-fields textarea, .console .scr-fields select { font: 12.5px var(--f-mono); color: var(--stage-fg); background: #07080B; border: 1px solid var(--c-edge); border-radius: 3px; padding: 5px 6px; min-width: 0; width: 100%; color-scheme: dark; text-transform: none; letter-spacing: 0; resize: vertical; }
 @media (max-width: 760px) { .scr-edit { grid-template-columns: 1fr; } .scr-fields { grid-template-columns: 1fr 1fr; } }
 .embed-link { display: none; }
+/* Home and Console tabs */
+.console-head { display: none; align-items: baseline; gap: 16px; padding-block: 22px 16px; }
+.console-head h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 800; }
+.back-home { font: 12px var(--f-mono); color: var(--stage-muted); text-decoration: none; border: 1px solid var(--stage-line); border-radius: 3px; padding: 5px 9px; }
+.back-home:hover { color: var(--stage-fg); }
+.view-console .console-head { display: flex; }
+.embed .console-head { display: none !important; }
+html:not(.view-console) #console, html:not(.view-console) .pip { display: none !important; }
+.view-console .hero-copy, .view-console .console-card, .view-console section.band { display: none !important; }
+.nav a.nav-console { color: var(--stage-fg); border: 1px solid var(--stage-line); border-radius: 3px; padding: 4px 10px; }
+.view-console .nav a.nav-console { background: var(--beam, #F0A24A); color: #14171C; border-color: transparent; }
+.view-console .nav a.nav-home { color: var(--stage-muted); }
+html:not(.view-console) .nav a.nav-home { color: var(--stage-fg); }
+.console-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; text-decoration: none; color: inherit; background: #0E1117; border: 1px solid var(--stage-line); border-radius: 8px; overflow: hidden; margin-top: 8px; transition: border-color .2s; }
+.console-card:hover { border-color: var(--beam, #F0A24A); }
+.console-card img { width: 100%; height: 100%; aspect-ratio: 1200 / 630; object-fit: cover; display: block; }
+.console-card .cc-text { display: grid; gap: 12px; padding: 24px 28px 24px 0; justify-items: start; }
+.console-card b { font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.15; font-weight: 800; color: var(--stage-fg); }
+.console-card .cc-text > span:not(.btn) { color: var(--stage-muted); font-size: 16px; max-width: 40ch; }
+@media (max-width: 720px) { .console-card { grid-template-columns: 1fr; gap: 0; } .console-card .cc-text { padding: 18px 18px 22px; } }
 .embed .top, .embed .hero-copy, .embed section.band, .embed footer, .embed .c-help, .embed .pip, .embed .auth, .embed .admin-panel, .embed .site-banner { display: none !important; }
 .embed .viewport { min-height: clamp(420px, 78vh, 900px); }
 .embed body, .embed .stage { background: #0A0C10; }
@@ -445,12 +465,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
 
 <script>/* Embed mode (?embed=1): only the 3D stage and console, for showing inside another website. */
-if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) document.documentElement.classList.add('embed');</script>
+if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) document.documentElement.classList.add('embed');
+/* The console lives on its own tab (#console) so the home page stays clean. */
+if (/^#console/.test(location.hash) || document.documentElement.classList.contains('embed')) document.documentElement.classList.add('view-console');</script>
 <div class="site-banner" id="site-banner" role="status" hidden></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Kings Lighting Design</a>
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span>Kings Lighting Design</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#home" class="nav-home">Home</a>
+      <a href="#console" class="nav-console">3D Console</a>
       <a href="effects.html">Effects</a>
       <a href="#services">Services</a>
       <a href="#work">Productions</a>
@@ -469,6 +493,11 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
         <h1 data-edit="hero-title">Write the cues <em>before</em> you get into the theater.</h1>
         <p data-edit="hero-text">We model your stage, set and lighting rig in 3D and program the show offline. You arrive at tech with a cue stack that already works, and your stage time goes into refining it.</p>
       </div>
+      <a class="console-card" href="#console" aria-label="Open the 3D lighting console">
+        <img src="og-image.png" alt="" width="1200" height="630" loading="lazy">
+        <span class="cc-text"><b>Try the 3D lighting console</b><span>Run the cues of a real service in a live 3D mega church or theater: moving lights, fog, confetti, screens and more.</span><span class="btn">Open the console →</span></span>
+      </a>
+      <div class="console-head"><a href="#home" class="back-home">← Home</a><h2>3D lighting console</h2></div>
 
       <a class="embed-link" href="./" target="_blank" rel="noopener">Kings Lighting Design · open the full site ↗</a>
       <div class="console locked" id="console">
@@ -4241,13 +4270,29 @@ function kldTrack(name) {
     scene3d.moveTo(on ? $('pip-stage') : vp);
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => { setPip(!en.isIntersecting && !pipClosed && !isFull()); if (en.isIntersecting) pipClosed = false; }, { threshold: 0.12 }).observe(vp);
+    new IntersectionObserver(([en]) => { setPip(!en.isIntersecting && !pipClosed && !isFull() && isConsoleView()); if (en.isIntersecting) pipClosed = false; }, { threshold: 0.12 }).observe(vp);
   }
   $('pip-go').addEventListener('click', go);
   $('pip-back').addEventListener('click', back);
   $('pip-x').addEventListener('click', () => { pipClosed = true; setPip(false); });
   $('pip-up').addEventListener('click', () => { vp.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); });
   $('fs-back').addEventListener('click', back);
+
+  // ---- Home / Console tabs ----
+  function isConsoleView() { return document.documentElement.classList.contains('view-console'); }
+  function setView() {
+    const want = /^#console/.test(location.hash) || document.documentElement.classList.contains('embed');
+    const was = isConsoleView();
+    document.documentElement.classList.toggle('view-console', want);
+    if (!want) setPip(false);
+    if (want !== was) {
+      if (want) { window.scrollTo(0, 0); kldTrack('open-console'); if (scene3d) { scene3d.moveTo(vp); dirty = true; } }
+      else if (!location.hash || location.hash === '#home' || location.hash === '#top') window.scrollTo(0, 0);
+    }
+    if (!want && location.hash && !/^#(home|top)$/.test(location.hash)) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', setView);
+  setView();
 
   function loop(now) {
     if (fade) stepFade(now);
@@ -4260,7 +4305,7 @@ function kldTrack(name) {
       syncHouse(); changed();
     }
     if (saveDirty && now - lastSave > 1500) { lastSave = now; saveDirty = false; saveShow(); }
-    if (scene3d && (dirty || fx || scene3d.busy() || scene3d.crowdBusy() || scene3d.raveBusy() || scene3d.fogBusy() || scene3d.confBusy() || scene3d.screenBusy() || scene3d.isStrobing() || (fxActive.size && !reduceMotion))) { scene3d.render(now); dirty = false; }
+    if (scene3d && (isConsoleView() || pipOn) && (dirty || fx || scene3d.busy() || scene3d.crowdBusy() || scene3d.raveBusy() || scene3d.fogBusy() || scene3d.confBusy() || scene3d.screenBusy() || scene3d.isStrobing() || (fxActive.size && !reduceMotion))) { scene3d.render(now); dirty = false; }
     if (uiDirty) { renderUI(); uiDirty = false; }
     requestAnimationFrame(loop);
   }
