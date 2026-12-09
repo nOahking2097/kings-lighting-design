@@ -528,6 +528,12 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
 
           <div class="ap-pane" data-pane="show" role="tabpanel">
             <div class="ap-sec">
+              <b class="patch-h">Song sets</b>
+              <button type="button" class="cbtn go" id="set-excuse">Load: Excuse the Mess · Austin Snell</button>
+              <button type="button" class="cbtn" id="set-restore" disabled>Put back the cue list from before</button>
+              <span class="ap-note" id="set-note">Ready-made cue lists for single songs. Only you see this (admin). Loading a set replaces the cue list in your console; it reaches visitors only if you download the show file and publish it, so put your own cue list back first.</span>
+            </div>
+            <div class="ap-sec">
               <b class="patch-h">Publish</b>
               <button type="button" class="cbtn" id="ap-download">Download show file</button>
               <label class="cbtn" for="ap-file" style="cursor:pointer">Load show file…</label><input type="file" id="ap-file" accept=".json,application/json" hidden>
@@ -3592,6 +3598,67 @@ function kldTrack(name) {
     $('plan-out').textContent = 'Built ' + newCues.length + ' cues (' + songs + ' song' + (songs === 1 ? '' : 's') + ') and ' + deck.length + ' slides. Check the song cues: anything not recognised as a service element is treated as a song. Ctrl+Z undoes it.';
     fb('Service plan loaded: ' + newCues.length + ' cues. Press Go to run it');
     kldTrack('admin/plan-import');
+  });
+
+  // ---- Song sets (admin only): ready-made cue lists for one song ----
+  const SONG_SETS = {
+    excuse: { title: 'Excuse the Mess', artist: 'Austin Snell', cues: [
+      ['Walk on', 'Moonlight', 3, { fog: 50, house: 0, screen: 'title', note: 'Band walks on in the dark. Fog building' }],
+      ['Intro', 'Solo', 2, { fog: 50, screen: 'imag', note: 'GO on the first guitar note: one special on the singer' }],
+      ['Verse 1', 'Dusk', 3, { fog: 45, screen: 'imag', note: 'Low and moody, keep it dark' }],
+      ['Pre-chorus 1', 'Sunset', 2, { fog: 50, screen: 'imag', note: 'Build into the chorus' }],
+      ['Chorus 1', 'Storm', 0.5, { fog: 65, screen: 'imag', note: 'GO on the downbeat when the distorted guitars kick in' }],
+      ['Post-chorus', 'Dusk', 2, { fog: 55, screen: 'imag', note: 'Back down for the turnaround' }],
+      ['Verse 2', 'Fireside', 3, { fog: 50, screen: 'imag', note: 'Warmer and closer' }],
+      ['Pre-chorus 2', 'Sunset', 2, { fog: 55, screen: 'imag', note: 'Build' }],
+      ['Chorus 2', 'Storm', 0.5, { fog: 70, screen: 'imag', note: 'GO on the downbeat' }],
+      ['Bridge', 'Dream', 4, { fog: 80, screen: 'imag', note: 'The prayer: slow and still, special on the singer' }],
+      ['Big hit', 'Lightning', 0, { fog: 80, screen: 'black', note: 'GO on the band hit coming out of the bridge' }],
+      ['Final chorus', 'Rave', 0.5, { fog: 100, screen: 'imag', note: 'Everything up: beams over the crowd, blinders on the hits (hold Blinder hit)' }],
+      ['Last line', 'Solo', 3, { fog: 70, screen: 'imag', note: 'Pull everything out but the singer for the last "excuse the mess"' }],
+      ['Blackout', null, 0, { fog: 60, screen: 'black', note: 'Cut on the last note' }],
+      ['Bow', 'Curtain call', 2, { fog: 40, house: 40, crowd: 'applause', screen: 'title', note: 'Audience blinders for the bow' }]
+    ] }
+  };
+  let preSetShow = null;
+  function loadSongSet(key) {
+    if (!isAdmin) return;
+    const S = SONG_SETS[key]; if (!S) return;
+    remember('song-set');
+    if (!preSetShow) preSetShow = { cues: clone(cues), deck: clone(DECK), cur: curIdx };
+    const stamp = Date.now().toString(36).slice(-4), titleId = 'ss-' + stamp, states = {};
+    const deck = [{ id: titleId, title: S.title.toUpperCase(), body: S.artist, bg: 'black', color: 'white', layout: 'center', kind: 'text' }];
+    let bo = null;
+    cues = S.cues.map(([name, lk, fadeT, o], i) => {
+      let st;
+      if (lk) st = states[lk] || (states[lk] = lookState(lk));
+      else { st = clone(lookState('Moonlight')); Object.values(st).forEach(v => { v.dim = 0; }); bo = true; }
+      const L = lk || 'Moonlight';
+      const screen = o.screen === 'imag' ? { mode: 'imag', id: null } : o.screen === 'title' ? { mode: 'slide', id: titleId } : { mode: 'black', id: null };
+      return { num: i + 1, name, song: S.title + ' · ' + S.artist, fade: fadeT, follow: 0, note: o.note || '', state: clone(st),
+        cyc: true, curtain: true, bars: snapBars(), layout: layoutFor(ACT[L] || ACT.Preset, L), fx: [], house: o.house != null ? o.house : 0,
+        crowd: o.crowd || (lk === 'Rave' || lk === 'Storm' ? 'cheer' : 'seated'), rave: false, fog: o.fog || 0, confetti: false, screen };
+    });
+    DECK = deck.concat(DECK.filter(x => !String(x.id).startsWith('ss-')));
+    editSlide = titleId; ceIdx = -1; programmer = {};
+    if (CHURCH) buildStrip();
+    gotoIdx(0, true, true); applySettings(); changed();
+    $('set-restore').disabled = false;
+    $('set-note').textContent = 'Loaded ' + S.title + ' (' + cues.length + ' cues). Press Go to run it with the song. The cue timings follow a usual verse-chorus-bridge layout: move or relabel cues in Edit cue, or add cue points in Music, to match the recording.';
+    fb(S.title + ': ' + cues.length + ' cues loaded. Ctrl+Z or "Put back" restores your cue list');
+    kldTrack('admin/song-set');
+  }
+  $('set-excuse').addEventListener('click', () => loadSongSet('excuse'));
+  $('set-restore').addEventListener('click', () => {
+    if (!isAdmin || !preSetShow) return;
+    remember('song-set-restore');
+    cues = preSetShow.cues; DECK = preSetShow.deck; editSlide = DECK[0] ? DECK[0].id : editSlide; ceIdx = -1;
+    const i = clamp(preSetShow.cur | 0, 0, cues.length - 1); preSetShow = null;
+    if (CHURCH) buildStrip();
+    gotoIdx(i, true, true); applySettings(); changed();
+    $('set-restore').disabled = true;
+    $('set-note').textContent = 'Your cue list is back.';
+    fb('Your cue list is back');
   });
 
   // ---- 6. Music: cue points on a song's waveform ----
