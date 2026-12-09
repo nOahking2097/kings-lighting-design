@@ -529,9 +529,10 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
           <div class="ap-pane" data-pane="show" role="tabpanel">
             <div class="ap-sec">
               <b class="patch-h">Song sets</b>
-              <button type="button" class="cbtn go" id="set-excuse">Load: Excuse the Mess · Austin Snell</button>
+              <label class="sr-only" for="set-pick">Song</label><select id="set-pick"></select>
+              <button type="button" class="cbtn go" id="set-load">Load song</button>
               <button type="button" class="cbtn" id="set-restore" disabled>Put back the cue list from before</button>
-              <span class="ap-note" id="set-note">Ready-made cue lists for single songs. Only you see this (admin). Loading a set replaces the cue list in your console; it reaches visitors only if you download the show file and publish it, so put your own cue list back first.</span>
+              <span class="ap-note" id="set-note">Ready-made cue lists for single songs: pick one and load it. Only you see this (admin). Loading a set replaces the cue list in your console; it reaches visitors only if you download the show file and publish it, so put your own cue list back first.</span>
             </div>
             <div class="ap-sec">
               <b class="patch-h">Publish</b>
@@ -3620,38 +3621,138 @@ function kldTrack(name) {
       ['Bow', 'Curtain call', 2, { fog: 40, house: 40, crowd: 'applause', screen: 'title', note: 'Audience blinders for the bow' }]
     ] }
   };
+  // More songs, built from each song's sections and a lighting mood.
+  const MOODS = {
+    anthem: { walk: ['Moonlight', 3, 40], intro: ['Dawn', 3, 40], verse: ['Sunset', 3, 35], pre: ['Morning', 2, 40], chorus: ['Midday', 1, 55], post: ['Sunset', 2, 40], inst: ['Storm', 1, 55],
+      bridge: ['Dream', 4, 70], build: ['Storm', 2, 70], hit: ['Lightning', 0, 75], final: ['Rave', 0.5, 90], tag: ['Solo', 3, 50], end: [null, 0, 40], bow: ['Curtain call', 2, 30] },
+    ballad: { walk: ['Moonlight', 3, 30], intro: ['Moonlight', 3, 30], verse: ['Fireside', 4, 30], pre: ['Dusk', 3, 35], chorus: ['Morning', 3, 40], post: ['Dusk', 3, 35], inst: ['Sunset', 3, 40],
+      bridge: ['Dream', 5, 60], build: ['Sunset', 3, 60], hit: ['Midday', 1, 60], final: ['Midday', 2, 60], tag: ['Solo', 4, 40], end: [null, 4, 30], bow: ['Curtain call', 2, 30] },
+    country: { walk: ['Dusk', 3, 30], intro: ['Sunset', 2, 30], verse: ['Fireside', 3, 25], pre: ['Sunset', 2, 30], chorus: ['Midday', 1, 40], post: ['Sunset', 2, 30], inst: ['Storm', 1, 45],
+      bridge: ['Dusk', 3, 45], build: ['Storm', 2, 50], hit: ['Lightning', 0, 55], final: ['Midday', 0.5, 55], tag: ['Solo', 3, 35], end: [null, 0, 30], bow: ['Curtain call', 2, 25] },
+    dark: { walk: ['Moonlight', 3, 50], intro: ['Solo', 2, 50], verse: ['Dusk', 3, 45], pre: ['Sunset', 2, 50], chorus: ['Storm', 0.5, 65], post: ['Dusk', 2, 55], inst: ['Storm', 0.5, 70],
+      bridge: ['Dream', 4, 80], build: ['Storm', 2, 80], hit: ['Lightning', 0, 80], final: ['Rave', 0.5, 100], tag: ['Solo', 3, 70], end: [null, 0, 60], bow: ['Curtain call', 2, 40] }
+  };
+  const SEC_NAME = { walk: 'Walk on', intro: 'Intro', verse: 'Verse', pre: 'Pre-chorus', chorus: 'Chorus', post: 'Post-chorus', inst: 'Instrumental', bridge: 'Bridge', build: 'Build', hit: 'Big hit', final: 'Final chorus', tag: 'Tag', end: 'Blackout', bow: 'Bow' };
+  const SEC_NOTE = { walk: 'Band walks on in the dark', intro: 'GO on the first note', verse: 'Keep it soft so the words land', pre: 'Start the build', chorus: 'GO on the downbeat of the chorus',
+    post: 'Back down for the turnaround', inst: 'Lights carry the solo: GO on the downbeat', bridge: 'Slow and still, special on the singer', build: 'Bring it up a little every bar', hit: 'GO on the band hit',
+    final: 'Everything up for the last chorus', tag: 'Pull back to the singer for the last line', end: 'Out on the last note', bow: 'Blinders and house up for the bow' };
+  function songCues(mood, form, extra) {
+    const M = MOODS[mood], count = {}, total = {};
+    const parts = form.split(/\s+/); parts.forEach(t => { total[t] = (total[t] || 0) + 1; });
+    return parts.map((t, i) => {
+      count[t] = (count[t] || 0) + 1;
+      const [lk, fadeT, fog] = M[t];
+      const name = SEC_NAME[t] + (total[t] > 1 && !['end', 'bow', 'walk'].includes(t) ? ' ' + count[t] : '');
+      const o = { sec: t, mood, fog, note: (extra && extra[t]) || SEC_NOTE[t], screen: t === 'hit' || t === 'end' ? 'black' : (t === 'walk' || t === 'bow' || i === 0) ? 'title' : 'imag' };
+      if (t === 'bow') { o.house = 40; o.crowd = 'applause'; }
+      if (mood === 'ballad' && t !== 'bow') o.crowd = 'seated';
+      if (t === 'final' && extra && extra.party) { o.rave = true; o.confetti = true; o.note = 'Rave mode and confetti on the last chorus'; }
+      return [name, lk, fadeT, o];
+    });
+  }
+  [
+    ['praise', 'Praise', 'Elevation Worship', 'anthem', 'walk intro verse pre chorus post verse pre chorus bridge build hit final tag bow', { party: true }],
+    ['gratitude', 'Gratitude', 'Brandon Lake', 'anthem', 'intro verse chorus verse chorus bridge build hit final tag end bow', { bridge: 'Start small: the build is the whole point of this song' }],
+    ['waymaker', 'Way Maker', 'Sinach', 'anthem', 'intro verse chorus verse chorus bridge build build hit final tag end bow', { build: 'The bridge repeats: add a little each time round' }],
+    ['graves', 'Graves Into Gardens', 'Elevation Worship', 'anthem', 'walk intro verse chorus verse chorus inst bridge build hit final tag bow', { party: true }],
+    ['goodness', 'Goodness of God', 'Bethel Music', 'ballad', 'intro verse chorus verse chorus bridge build final tag end bow'],
+    ['holy', 'Holy Forever', 'Chris Tomlin', 'ballad', 'intro verse chorus verse chorus bridge build hit final tag end bow', { hit: 'GO when the whole band comes in on the bridge' }],
+    ['oceans', 'Oceans (Where Feet May Fail)', 'Hillsong UNITED', 'ballad', 'intro verse chorus verse chorus inst bridge build build hit final tag end bow', { bridge: 'The long bridge: start almost dark and build slowly' }],
+    ['buildmylife', 'Build My Life', 'Housefires', 'ballad', 'intro verse chorus verse chorus bridge build hit final tag end bow'],
+    ['religiously', 'Religiously', 'Bailey Zimmerman', 'dark', 'walk intro verse pre chorus post verse pre chorus bridge hit final tag end bow'],
+    ['lastnight', 'Last Night', 'Morgan Wallen', 'country', 'intro verse pre chorus verse pre chorus bridge final tag end bow'],
+    ['whiskey', 'Tennessee Whiskey', 'Chris Stapleton', 'ballad', 'walk intro verse chorus verse chorus inst final tag end bow', { inst: 'Guitar solo: warm amber, special on the guitarist' }],
+    ['orange', 'Something in the Orange', 'Zach Bryan', 'country', 'intro verse chorus verse chorus bridge final tag end bow', { verse: 'Warm and low, like a sunset' }]
+  ].forEach(([key, title, artist, mood, form, extra]) => { SONG_SETS[key] = { title, artist, cues: songCues(mood, form, extra) }; });
+  Object.entries(SONG_SETS).sort((a, b) => a[1].title.localeCompare(b[1].title)).forEach(([k, S]) => $('set-pick').add(new Option(S.title + ' · ' + S.artist + ' (' + S.cues.length + ' cues)', k)));
+  $('set-pick').value = 'excuse';
+  // Each song is its own show: a colour palette, props and flying pieces, a title slide and effects by section.
+  // props: [kind, x, z, rot, sections it is flown in for (others: flown out); no list = on stage all song]
+  const SHOW = {
+    excuse: { pal: ['L106', 'L204', 'L181'], bg: 'black', mood: 'dark', props: [['amp', -7.4, -1.5, 25], ['amp', 7.4, -1.5, -25], ['crate', -6.8, 2.6, 15], ['crate', 6.9, 2.4, 30], ['lamp', -7.8, -4.5, 0], ['lamp', 7.8, -4.5, 0], ['chandelier', 0, -1.5, 0, ['bridge', 'tag']]] },
+    praise: { pal: ['L101', 'L128', 'N/C'], bg: 'gold', props: [['sign', 0, -1.5, 0, ['walk', 'final', 'bow']], ['platform', -7, -2, 0], ['platform', 7, -2, 0], ['amp', -7.4, 1.6, 30]] },
+    gratitude: { pal: ['L204', 'L147', 'L101'], bg: 'dawn', props: [['stairs', -7, -3, 90], ['stairs', 7, -3, -90], ['chandelier', 0, -1.5, 0, ['bridge', 'build', 'hit', 'final']]] },
+    waymaker: { pal: ['L170', 'L181', 'L201'], bg: 'violet', props: [['column', -7.5, -3.5, 0], ['column', 7.5, -3.5, 0], ['column', -7.5, -0.5, 0], ['column', 7.5, -0.5, 0], ['scrim', 0, -6.2, 0, ['bridge']]] },
+    graves: { pal: ['L139', 'L115', 'L101'], bg: 'forest', props: [['tree', -7.3, -2, 0], ['tree', 7.3, -2.5, 40], ['tree', -6.8, 2.5, 80], ['forest', 0, -6.2, 0, ['bridge', 'build', 'final', 'tag']]] },
+    goodness: { pal: ['L147', 'L204', 'L101'], bg: 'dawn', props: [['bench', -6.8, 1.5, 30], ['chair', 6.8, 1.8, -30], ['lamp', -7.8, -2, 0], ['lamp', 7.8, -2, 0], ['moon', 0, -1.5, 0, ['bridge', 'build', 'tag']]] },
+    holy: { pal: ['L201', 'L181', 'N/C'], bg: 'deep', props: [['column', -7.5, -4, 0], ['column', 7.5, -4, 0], ['column', -7.5, -1, 0], ['column', 7.5, -1, 0], ['chandelier', 0, -1.5, 0, ['hit', 'final', 'tag']]] },
+    oceans: { pal: ['L115', 'R80', 'L201'], bg: 'teal', props: [['platform', -7, -2, 0], ['platform', 7, -2, 0], ['scrim', 0, -6.2, 0, ['intro', 'bridge', 'build']], ['moon', 0, -1.5, 0, ['bridge', 'build', 'final', 'tag']]] },
+    buildmylife: { pal: ['L204', 'L170', 'L147'], bg: 'night', props: [['crate', -7, -2, 0], ['crate', -6.6, -0.8, 20], ['crate', 7, -2, -10], ['lamp', 7.8, 1, 0], ['chair', -6.8, 2.2, 30]] },
+    religiously: { pal: ['L106', 'L181', 'L204'], bg: 'black', props: [['column', -7.5, -3, 0], ['column', 7.5, -3, 0], ['crate', -6.8, 2.6, 10], ['amp', 7.4, -1, -25], ['chandelier', 0, -1.5, 0, ['bridge', 'tag']]] },
+    lastnight: { pal: ['L181', 'L128', 'L204'], bg: 'night', props: [['city', 0, -6.2, 0, ['intro', 'verse', 'pre', 'chorus', 'bridge', 'final', 'tag']], ['lamp', -7.6, -1, 0], ['lamp', 7.6, -1, 0], ['bench', 6.8, 2, -30]] },
+    whiskey: { pal: ['L204', 'L147', 'L106'], bg: 'gold', props: [['table', -6.8, 1.5, 0], ['chair', -7.6, 2.2, 60], ['chair', -6, 2.4, -30], ['lamp', 7.8, -2, 0], ['chandelier', 0, -1.5, 0, ['chorus', 'inst', 'final']]] },
+    orange: { pal: ['L147', 'L204', 'L106'], bg: 'dawn', props: [['fire', -6.5, 2.4, 0], ['tree', -7.5, -2.5, 0], ['tree', 7.5, -3, 30], ['bench', 6.8, 2, -30], ['moon', 0, -1.5, 0, ['bridge', 'final', 'tag', 'end']]] }
+  };
+  const SEC_FX = {
+    anthem: { chorus: ['fx-wave'], inst: ['fx-sweep'], build: ['fx-breathe'], final: ['fx-sweep', 'fx-circle'] },
+    ballad: { chorus: ['fx-wave'], bridge: ['fx-wave'], build: ['fx-breathe'], final: ['fx-wave', 'fx-breathe'] },
+    country: { chorus: ['fx-chase'], inst: ['fx-sweep'], final: ['fx-sweep'] },
+    dark: { chorus: ['fx-sparkle'], build: ['fx-breathe'], final: ['fx-sweep', 'fx-sparkle'] }
+  };
+  const secOf = name => { const n = name.toLowerCase(); return n.startsWith('walk') ? 'walk' : n.startsWith('intro') ? 'intro' : n.startsWith('verse') ? 'verse' : n.startsWith('pre') ? 'pre' : n.startsWith('post') ? 'post' :
+    n.startsWith('chorus') ? 'chorus' : n.startsWith('final') ? 'final' : n.startsWith('bridge') ? 'bridge' : n.startsWith('build') ? 'build' : n.startsWith('big hit') ? 'hit' : n.startsWith('inst') ? 'inst' :
+    n.startsWith('last') || n.startsWith('tag') ? 'tag' : n.startsWith('blackout') ? 'end' : n.startsWith('bow') ? 'bow' : 'verse'; };
+  // Re-colours a look in the song's palette; white key light on the singer, blinders and the big-hit flash stay as they are.
+  function tint(st, pal, sec, lk) {
+    if (sec === 'hit' || !pal) return st;
+    Object.entries(st).forEach(([id, v]) => {
+      const f = byId[id]; if (!f || f.type === 'blinder') return;
+      const white = Math.min(v.r, v.g, v.b) > 70;
+      if (white && (f.type === 'spot' || f.type === 'profile' || (lk === 'Solo' && f.type === 'fresnel'))) return;
+      const c = f.type === 'cross' ? pal[2] : (f.type === 'beam' || f.type === 'laser' || f.type === 'strobe') ? pal[1] : f.type === 'cyc' ? pal[0] : (f.n % 3 === 2 ? pal[2] : f.n % 3 === 1 ? pal[1] : pal[0]);
+      Object.assign(v, gel(c));
+    });
+    return st;
+  }
+  const isSongPiece = o => String(o.id).startsWith('ss');
+  function setSongProps(key) {
+    SET.filter(isSongPiece).forEach(o => { if (scene3d) scene3d.removeSet(o.id); });
+    SET = SET.filter(o => !isSongPiece(o)); if (selSet && !SET.some(o => o.id === selSet)) selSet = null;
+    const D = SHOW[key]; if (!D) return [];
+    return D.props.filter(p => PIECES[p[0]]).map((p, i) => {
+      const o = { id: 'ss' + key + i, kind: p[0], x: p[1], z: p[2], rot: p[3] || 0, fly: p[4] ? 1 : 0 };
+      SET.push(o); if (scene3d) scene3d.addSet(o);
+      return { id: o.id, flyIn: p[4] || null };
+    });
+  }
   let preSetShow = null;
   function loadSongSet(key) {
     if (!isAdmin) return;
     const S = SONG_SETS[key]; if (!S) return;
     remember('song-set');
-    if (!preSetShow) preSetShow = { cues: clone(cues), deck: clone(DECK), cur: curIdx };
+    if (!preSetShow) preSetShow = { cues: clone(cues), deck: clone(DECK).filter(x => !String(x.id).startsWith('ss-')), cur: curIdx };
+    const D = SHOW[key] || {}, songProps = setSongProps(key);
     const stamp = Date.now().toString(36).slice(-4), titleId = 'ss-' + stamp, states = {};
-    const deck = [{ id: titleId, title: S.title.toUpperCase(), body: S.artist, bg: 'black', color: 'white', layout: 'center', kind: 'text' }];
+    const deck = [{ id: titleId, title: S.title.toUpperCase(), body: S.artist, bg: D.bg || 'black', color: D.bg === 'light' ? 'dark' : 'white', layout: 'center', kind: 'text' }];
     let bo = null;
     cues = S.cues.map(([name, lk, fadeT, o], i) => {
       let st;
       if (lk) st = states[lk] || (states[lk] = lookState(lk));
       else { st = clone(lookState('Moonlight')); Object.values(st).forEach(v => { v.dim = 0; }); bo = true; }
-      const L = lk || 'Moonlight';
+      const L = lk || 'Moonlight', sec = o.sec || secOf(name), mood = o.mood || D.mood || 'anthem';
+      st = tint(clone(st), D.pal, sec, lk);
+      const layout = layoutFor(ACT[L] || ACT.Preset, L);
+      songProps.forEach(sp => { if (layout[sp.id] && sp.flyIn) layout[sp.id].fly = sp.flyIn.includes(sec) ? 0 : 1; });
+      const fxl = o.rave ? ['fx-rave-colour', 'fx-rave-tilt', 'fx-rave-chase'] : ((SEC_FX[mood] || {})[sec] || []);
       const screen = o.screen === 'imag' ? { mode: 'imag', id: null } : o.screen === 'title' ? { mode: 'slide', id: titleId } : { mode: 'black', id: null };
       return { num: i + 1, name, song: S.title + ' · ' + S.artist, fade: fadeT, follow: 0, note: o.note || '', state: clone(st),
-        cyc: true, curtain: true, bars: snapBars(), layout: layoutFor(ACT[L] || ACT.Preset, L), fx: [], house: o.house != null ? o.house : 0,
-        crowd: o.crowd || (lk === 'Rave' || lk === 'Storm' ? 'cheer' : 'seated'), rave: false, fog: o.fog || 0, confetti: false, screen };
+        cyc: true, curtain: true, bars: snapBars(), layout, fx: fxl.filter(id => fxLib.some(x => x.id === id)), house: o.house != null ? o.house : 0,
+        crowd: o.crowd || (lk === 'Rave' || lk === 'Storm' ? 'cheer' : 'seated'), rave: !!o.rave, fog: o.fog || 0, confetti: !!o.confetti, screen };
     });
     DECK = deck.concat(DECK.filter(x => !String(x.id).startsWith('ss-')));
     editSlide = titleId; ceIdx = -1; programmer = {};
     if (CHURCH) buildStrip();
     gotoIdx(0, true, true); applySettings(); changed();
     $('set-restore').disabled = false;
-    $('set-note').textContent = 'Loaded ' + S.title + ' (' + cues.length + ' cues). Press Go to run it with the song. The cue timings follow a usual verse-chorus-bridge layout: move or relabel cues in Edit cue, or add cue points in Music, to match the recording.';
+    $('set-note').textContent = 'Loaded ' + S.title + ' (' + cues.length + ' cues, ' + songProps.length + ' set pieces, its own colours and effects). Press Go to run it with the song. The cue timings follow a usual verse-chorus-bridge layout: move or relabel cues in Edit cue, or add cue points in Music, to match the recording.';
     fb(S.title + ': ' + cues.length + ' cues loaded. Ctrl+Z or "Put back" restores your cue list');
     kldTrack('admin/song-set');
   }
-  $('set-excuse').addEventListener('click', () => loadSongSet('excuse'));
+  $('set-load').addEventListener('click', () => loadSongSet($('set-pick').value));
   $('set-restore').addEventListener('click', () => {
     if (!isAdmin || !preSetShow) return;
     remember('song-set-restore');
+    setSongProps(null);
     cues = preSetShow.cues; DECK = preSetShow.deck; editSlide = DECK[0] ? DECK[0].id : editSlide; ceIdx = -1;
     const i = clamp(preSetShow.cur | 0, 0, cues.length - 1); preSetShow = null;
     if (CHURCH) buildStrip();
